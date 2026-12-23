@@ -1,0 +1,20 @@
+  正在确定要还原的项目…
+  所有项目均是最新的，无法还原。
+    Determining projects to restore...
+    Restored D:\workspace\SuApiDev\suapi-mod-develop\BetterDispenser\probes\ProjectileHitProbe\ProjectileHitProbe.csproj (in 212 ms).
+    ProjectileHitProbe -> C:\Users\XiaoTou\AppData\Local\Temp\SuAPI-build-mfay927n\win-x64\artifacts\bin\ProjectileHitProbe\release_win-x64\ProjectileHitProbe.dll
+    Generating native code
+      正在创建库 C:\Users\XiaoTou\AppData\Local\Temp\SuAPI-build-mfay927n\win-x64\artifacts\bin\ProjectileHitProbe\release_win-x64\native\ProjectileHitProbe.lib 和对象 C:\Users\XiaoTou\AppData\Local\Temp\SuAPI-build-mfay927n\win-x64\artifacts\bin\ProjectileHitProbe\release_win-x64\native\ProjectileHitProbe.exp
+    ProjectileHitProbe -> C:\Users\XiaoTou\AppData\Local\Temp\SuAPI-build-mfay927n\win-x64\native\
+    Determining projects to restore...
+    Restored D:\workspace\SuApiDev\suapi-mod-develop\BetterDispenser\probes\ProjectileHitProbe\ProjectileHitProbe.csproj (in 215 ms).
+    ProjectileHitProbe -> C:\Users\XiaoTou\AppData\Local\Temp\SuAPI-build-mfay927n\android-arm64\artifacts\bin\ProjectileHitProbe\release_android-arm64\libProjectileHitProbe.dll
+    Generating native code
+    ProjectileHitProbe -> C:\Users\XiaoTou\AppData\Local\Temp\SuAPI-build-mfay927n\android-arm64\native\
+  D:\workspace\SuApiDev\suapi-mod-develop\BetterDispenser\probes\ProjectileHitProbe\bin\Release\[SuAPI]ProjectileHitProbe.scmod
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:00:13.34

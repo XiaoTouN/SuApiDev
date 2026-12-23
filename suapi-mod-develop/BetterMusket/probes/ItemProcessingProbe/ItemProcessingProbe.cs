@@ -7,6 +7,8 @@ public sealed class ItemProcessingProbe : ModBase
 {
     private const string ProbeName = "ItemProcessingProbe";
     private const int Musket = 212;
+    // Crafted slot value used to exercise the negative rule/exception path (P1-4).
+    private const int NegativeSentinel = Musket | (0x3FF << 14);
     private static int s_capacityQueries, s_processQueries, s_bulkQueries;
     private IDisposable? _token;
 
@@ -35,6 +37,11 @@ public sealed class ItemProcessingProbe : ModBase
         {
             ++s_capacityQueries;
             Log($"capacity slot=0x{context.SlotValue:X} count={context.SlotCount} item=0x{context.ItemValue:X}");
+            if (context.SlotValue == NegativeSentinel)
+            {
+                Log("negative capacity rule exercised; host must treat the slot as accepting nothing.");
+                return -1;
+            }
             return 0;
         }
 
@@ -42,6 +49,11 @@ public sealed class ItemProcessingProbe : ModBase
         {
             ++s_processQueries;
             Log($"process slot=0x{context.SlotValue:X} count={context.Count} item=0x{context.ItemValue:X}");
+            if (context.SlotValue == NegativeSentinel)
+            {
+                Log("process exception rule exercised; host must leave the slot unchanged.");
+                throw new InvalidOperationException("Probe negative process rule.");
+            }
             return context.SlotValue;
         }
 

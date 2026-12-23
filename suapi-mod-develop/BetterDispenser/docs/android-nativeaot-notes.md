@@ -46,7 +46,7 @@
 | Component/Entity 布局 | 组件 `+0x08` = Entity；`ComponentBlockEntity` `+0x18..+0x20` = Coordinates；Entity `+0x18` = `DynamicArray<Component>`（对象 `+0x08` 数组、`+0x10` count、`+0x14` version；数组合法长度 `+0x08`、数据 `+0x10`）；与 Windows 相同 |
 | Windows 对应常量 | `ComponentInventoryBase` EEType `0x26E5B60`、`ComponentBlockEntity` EEType `0x26E4898`、`ComponentDispenser` EEType `0x26E5180`；`IsBlockMovable` `0x2E4280`、`MovePiston` `0x2E2720`、`ComponentInventoryBase.Load` `0x17C980`；`DispenserElectricElement` EEType `0x2715F88`、`Simulate` `0x302B60` |
 
-> PistonBlocks 实现取舍：Windows/Android 都在 `ComponentInventoryBase.Load` 钩子内“先取 FIFO 快照 → 调原版 Load → 立即把物品写入新槽位”，因此物品在任何电力元件创建/求值前已就位，不需要 `PlaySound("Audio/Piston")` 关窗（MovePiston C wrapper 在调用原版返回后直接关窗），也不需要 `SubsystemProjectiles.Update` 泵或 `DispenserElectricElement.Simulate` 钩子；`tick_module` 只做窗口安全清理与过期 pickup 清队。DropAllItems 通过宿主内部 action observer（事件 11）拦截。
+> PistonBlocks 实现取舍（PR 修复后）：`ComponentInventoryBase.Load` 钩子先调原版 Load，再读取 `values` 字典的 `Coordinates`（Android getter `0x3BCF840(values, image+0x3E3A6F8)`，Windows getter `0x9717A0(values, out, image+0x2CD3BE0)`；来源分别为 `ComponentBlockEntity.Load 0x310CA80` 与 Windows `0x15E720`）。源容器由 `ComponentBlockEntity` `+0x18..+0x20` 坐标记录，与移动事件编号、组件 EEType 一起配对；两侧组件均用强 GC 句柄持有。单一配对在 Load 内立即回填，多容器/延迟 Load 在 MovePiston 返回或后续 tick 按一致位移矢量配对；超过 1200 tick 仍未配对时把槽位回滚写回源组件并记录错误，不静默丢弃。Mod 动作过滤器先于宿主内部观察器执行，观察器不会改变过滤器看到的原始库存（事件 11 `DROP_ALL` 仍由宿主内部观察器拦截）。`tick_module` 同时负责安全关窗、延迟配对与超时回滚。
 
 
 ## 5. 运行期发现：从托管代码内挂钩的回调必须做 P/Invoke 转换（2026-12-23）
@@ -70,3 +70,12 @@
 | 资源字符串 `Audio/Impacts/Dirt` | 托管 String 对象 VA `0x3e2d750`（EEType `0x4229d00`、len `0x12`、chars@`0x3e2d75c`）；GameEffects 通过 `services->make_string` 动态创建名字字符串 |
 | 联机特效广播 | `0x330e730(ne)` 检查宿主/远程客户端；`0x31d36d0(descriptor)` 返回效果范围浮点；`0x330efe0(ne, descriptor, NULL, x, y, z, range)` 发送。碎屑 descriptor 长 `0x90`：`+0x08` int blockValue、`+0x10` float scale、`+0x18` byte 3、`+0x58..+0x60` pos（由 `SubsystemFertilizerBlockBehavior.OnUse` `0x3273544..0x3273630` 确认） |
 | 对应 Windows 常量 | `SubsystemProjectiles.Update` `0x38DF20`（前导 `55 41 57 41 56 41 55 41 54 57 56 53`）、`PlayRandomSound` `0x2B7BE0`、`AddParticleSystem` `0x37BE60`、`Blocks holder` `0x2DA2298`、碎屑广播 `0x239960`；字段偏移与 Android 相同 |
+
+
+## 7. PR 修复核对记录（2026-12-23）
+
+- **GameEffects（P0-1/P0-2）**：`SpawnDebris` 的方块表查询改用 `block_value & 0x3FF`，创建碎屑与网络广播仍使用完整 `blockValue`；缓存的 `SubsystemProjectiles` 每帧刷新，且新增 `project_lifecycle` 在 `SUAPI_PROJECT_BEFORE_DISPOSE` 失效（世界退出/切档后调用返回“子系统不可用”错误）。
+- **ProjectileHit（P0-7）**：派发期间通过游戏强 GC 句柄持有投射物，`Consume` 在 `game->enter/leave` 非分配作用域内经句柄重新取得对象后写 `ToRemove`（`+0x18`），不再跨托管回调保存裸 `WorldItem*`。
+- **PistonBlocks（P1-1~P1-3）**：按移动事件编号 + 组件 EEType + 源/目标方块实体坐标配对；`ComponentInventoryBase.Load` 读取 `values` 坐标；待配对组件使用 GC 句柄；超时回滚并报错；动作观察器在 Mod 过滤器全部继续后才运行；`suapi_observe_actions` 在重复注册或分配失败时回滚已安装的 dispatch 槽。
+- **Windows / Android ABI 核对**：`FireProjectile` 逻辑签名与 Windows（无浮点参数寄存器，Vector3 经隐藏引用 r8/r9/栈参数 5）及 Android（s0-s5 两个 HFA + 栈上第三 HFA + x2 owner）的完整寄存器布局见 `BetterMusket/docs/android-nativeaot-notes.md` §3。
+- **验证状态**：`BuildModSdk.ps1`、`BuildWindows.ps1`、`BuildAndroid.ps1` 及特性 C 源双端 `-Wall -Wextra -Werror` 编译已验证；双端真机/游戏内运行验收仍需按修复清单 §4 执行并补记录。

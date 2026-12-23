@@ -1,4 +1,4 @@
-# BetterMusket（SuAPI 0.3.9 迁移版）
+# BetterMusket（SuAPI 0.3.12 迁移版）
 
 本目录是 `D:\workspace\sc2mod\mods\bettermusket`（Windows 2.5.45.0 原生 Hook Mod）迁移到 SuAPI 的专属内容。当前发布配置为**方案 B**（用户确认）：保持 18 bit 物品数据位，一次装填上限由 24 降为 **9**，并恢复**原版 100 点耐久消耗/损坏**。
 
@@ -24,7 +24,7 @@
 
 ## 构建
 
-先构建并部署 SuAPI 宿主/SDK（版本保持 **0.3.9**，重建后清理 `~/.nuget/packages/suapi.sdk/0.3.9`）：
+先构建并部署 SuAPI 宿主/SDK（当前版本 **0.3.12**，重建后清理 `~/.nuget/packages/suapi.sdk/0.3.12`）：
 
 ```powershell
 pwsh -File repos\SurvivalcraftSuAPI\source\BuildModSdk.ps1
@@ -50,7 +50,8 @@ dotnet run --project MusketRules.Tests.csproj
 ## 当前验证状态
 
 - 已完成：SDK、Windows/Android 宿主、Mod 与三个探针双端构建通过；C# 离线单测覆盖 211,090 个 9 发×耐久状态唯一编码、旧原版布局迁移（保留损伤）、旧 24 发布局迁移边界与容量规则，`ALL UNIT TESTS PASSED`；Windows 最终宿主+最终 Mod 加载冒烟无错误；Android 真机探针/Mod 加载冒烟（较早等价构建）均 `START ... result=Loaded.`，无宿主错误/Fatal。
-- 尚未完成：游戏内完整玩法验收（9 发装填/连射、火药桶爆炸、耐久逐发消耗与损坏、MusketWidget 提示修正、旧存档迁移、生存/创造、联机、卸载恢复/多 Mod 共存）与最终 Android APK 复装回归；详见 `tests\verification.md` §5。
+- 2026-12-23：修复方块值 bit 31 置位（18 bit data 的高位状态，如满弹仓）被 `ItemProcessing`/`ItemAim`/`ItemDurability` 误判为负值错误的问题；重编 SDK/双端宿主/Mod/探针并通过用户 Windows 与 Android 双端游戏内测试，记录见 `tests\block-value-fix-verification.md`。
+- 历史单测与早期加载冒烟记录见 `tests\verification.md` 与 `tests\pr-fix-verification.md`；联机双端一致性仍以实际联机测试为准。
 
 ## 参考
 

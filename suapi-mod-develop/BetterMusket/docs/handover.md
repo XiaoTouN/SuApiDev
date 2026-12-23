@@ -1,7 +1,7 @@
 # BetterMusket SuAPI 迁移交接（方案 B）
 
 > 日期：2026-12-23
-> 原则：按用户确认，SuAPI 版本保持 **0.3.9**；最大装填按 **方案 B** 由 24 降为 **9** 并恢复原版 100 点耐久。新增通用特性 bit 17 `ItemProcessing`、bit 18 `ItemAim`、bit 19 `ItemDurability`（耐久编解码），并新增 `SuAPIWidgets` 的 `InventorySlotWidget.SlotValue/SlotCount` 只读属性。SDK、Windows/Android 宿主、Mod、探针已重建配对（同版本重建后须清理 `~/.nuget/packages/suapi.sdk/0.3.9`）。
+> 原则：合并主仓库后当前 SuAPI 版本为 **0.3.12**；最大装填按 **方案 B** 由 24 降为 **9** 并恢复原版 100 点耐久。新增通用特性 bit 17 `ItemProcessing`、bit 18 `ItemAim`、bit 19 `ItemDurability`（耐久编解码），并新增 `SuAPIWidgets` 的 `InventorySlotWidget.SlotValue/SlotCount` 只读属性。SDK、Windows/Android 宿主、Mod、探针已按 0.3.12 重建配对（重建后须清理 `~/.nuget/packages/suapi.sdk/0.3.12`）。
 
 ## 实现要点
 
@@ -13,7 +13,7 @@
   - `ItemAim`：ComponentMiner.Aim 入口 + AddSlotItems 回写 + FireProjectile 投射物替换；
   - `ItemDurability`：不再 hook `DamageActiveTool`；按已注册 contents 替换方块类 EEType 的 GetDamage(+0xC0)/SetDamage(+0xC8) 虚表槽，调 Mod 编解码，卸载恢复；原版耐久扣减/损坏路径生效；
   - UI：`UiProperty` 新增 60/61，`widget_tree.c` 读取 `InventorySlotWidget` +0x1F8/+0x210 并通过库存函数读取槽位值/数量。
-- 目录文档：`catalog\features.tsv`、`contracts.tsv`、`members.tsv`、`Generate.ps1`、`README.md`、`ModEntryRuntime.cs` 已同步；版本保持 0.3.9。
+- 目录文档：`catalog\features.tsv`、`contracts.tsv`、`members.tsv`、`Generate.ps1`、`README.md`、`ModEntryRuntime.cs` 已同步；当前版本 0.3.12。
 
 ## 产物与验证
 

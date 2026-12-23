@@ -26,6 +26,8 @@
 | Block 不可复制标志 | +0x102 | +0x102 | 旧 Mod；Android 0x311AB64 反汇编 |
 | `Block.GetDamage` / `SetDamage` 虚表槽 | EEType +0xC0 / +0xC8（MusketBlock EEType 0x2700EE0 → GetDamage 0x2096B0 / SetDamage 0x2096C0） | EEType +0xC0 / +0xC8 | 运行时按已注册 contents 的实际 Block 对象读取 EEType 并同时替换两个槽；原版 BlocksManager.DamageItem 通过这两个虚调用完成耐久读写与损坏判断 |
 | `InventorySlotWidget` 绑定字段（SuAPIWidgets `SlotValue`/`SlotCount` 属性） | `m_inventory` +0x1F8、`m_slotIndex` +0x210 | `m_inventory` +0x1F8、`m_slotIndex` +0x210 | Windows 2.5.45.0 `InventorySlotWidget.Update 0x4165E0` 反编译 +0x1F8/+0x210；Android 2.5.10.3 EEType 0x4207990 vtable +0x58 方法 0x33B26D0 反汇编访问同一偏移 |
+| `IInventory.GetSlotValue` 接口分派单元 | `0x2DD77D0`（`lea r11,cell; call [r11]` 入口 stub `0xA82000`） | cell `0x3D88FB0`，分发 helper `0x2B1EC2C`（`ldr x12,[x0]; ldar x13,[x11]; ... br x9`） | Windows `InventorySlotWidget.Update 0x41667D..0x416684` 与 `0x416927/0x41692E` 反编译；Android `InventorySlotWidget.Draw 0x33B2308..0x33B2310` 与 `0x33B2620..0x33B2628` 调用；接口分派覆盖 ComponentClothing/家具等所有 IInventory 实现 |
+| `IInventory.GetSlotCount` 接口分派单元 | `0x2DD9030` | cell `0x3D891F0`，分发 helper `0x2B1EC2C` | 同上；Windows `InventorySlotWidget.Update` 读取槽位数量后传给掉落/显示分支，Android `Draw 0x33B2234..0x33B223C` 调用 |
 | RhpPInvoke / Return | `0xA82010` / `0xA82060` | `0x2B1F480` / `0x2B1F4C0` | `ProjectileHit` 已验证（`android-nativeaot-notes.md` §5） |
 
 ## 2. ItemProcessing（bit 17）
@@ -49,9 +51,19 @@
 | `ComponentMiner.Aim` | `0x186360`（13：`41 56 57 56 55 53 48 83 ec 50 48 8b f1`） | `0x3132140`（`fd 7b bb a9 f3 d3 02 a9 f5 db 03 a9 f7 27 00 f9`） | 参数 `(miner, Ray3*, AimState)`；仅 Completed(=2) 派发 Mod 规则；两端结构一致：ActiveBlockValue → Blocks.IsAimable(+0x10B) → CheckLevel → miner+0x58 行为表 vtable+0xA8(OnAim) |
 | `ComponentInventoryBase.AddSlotItems` | `0x17CFC0`（13） | `0x3129600`（16） | 拦截原版开火回写，匹配 expectedWriteback 后替换为 finalValue |
 | `ComponentCreativeInventory.AddSlotItems` | `0x16D9D0`（15） | `0x311A890`（16） | 同上（创造库存） |
-| `SubsystemProjectiles.FireProjectile` | `0x38CC20`（12：6 个 push） | `0x3337D00`（`ff c3 04 d1 fd 7b 01 a9 e8 a7 0d 6d ea 77 00 fd`） | Windows 参数 rdx=value；Android w1=value，x2=owner，s0..s5 六个 float；方法体分配 `Projectile`（EEType 0x4204380）后遍历行为 vtable +0xF0(OnFiredAsProjectile)，与 Windows 0x38CC20 对应 |
+| `SubsystemProjectiles.FireProjectile` | `0x38CC20`（12：8 个 push） | `0x3337D00`（`ff c3 04 d1 fd 7b 01 a9 e8 a7 0d 6d ea 77 00 fd`） | 逻辑签名 `FireProjectile(this, int value, Vector3 position, Vector3 direction, Vector3 offset, Entity owner)`。Windows ABI：rcx=this，edx=value，r8/r9=前两个 `Vector3` 的隐藏引用，栈参数 5/6=第三个 `Vector3` 引用与 owner（**无浮点参数寄存器/xmm 参数**；依据 0x38CCAB..0x38CCBB、0x38D089..0x38D0A8 及调用点 0x14016FA26、0x1402BB941）。Android ABI：x0=this，w1=value，x2=owner，s0-s2=position、s3-s5=direction（两个 HFA），第三个 HFA 因剩余 s6/s7 不足整组放栈 `[sp]`（依据 0x3337D38..0x3337D4C 与调用点 0x311CAA4、0x3268840 的 `stp ... [sp]`）。方法体分配 `Projectile`（EEType 0x4204380）后遍历行为 vtable +0xF0(OnFiredAsProjectile)，与 Windows 0x38CC20 对应 |
 
-流程：宿主要在 `ComponentMiner.Aim` 入口先预写 ViewValue（`RemoveSlotItems + AddSlotItems`，与原 `InvReplaceSlot` 等价）并登记线程内 pending，再调用原函数；原版完成开火/特效/回写；AddSlotItems 拦截精确匹配的回写值；FireProjectile 仅在本次 pending 且规则给出 ProjectileValue 时替换首次投射物值；原函数返回后若未捕获回写则直接写 FinalValue 并报告错误。
+流程：宿主要在 `ComponentMiner.Aim` 入口预写 ViewValue（直接写槽并调用原版记录器，保留创造库存 List version；不再执行 `RemoveSlotItems + AddSlotItems`，避免堆叠槽位触发原版 AddSlotItems 占用异常），以强游戏 GC 句柄登记 pending，再调用原函数；原版完成开火/特效/回写；AddSlotItems 拦截精确匹配的回写值；FireProjectile 仅在本次 pending 且规则给出 ProjectileValue 时替换首次投射物值；原函数返回后若未捕获回写则直接写 FinalValue 并报告错误。每次 Prepare/Finish/拦截校验线程、GC 句柄对象身份、槽位范围、当前项目与实体存活；异常/提前返回由帧末、下一次 Prepare 或项目释放丢弃并报告，不写旧库存。
+
+## 3.1 ItemProcessing 创造模式条件依据
+
+`ComponentCreativeInventory.RemoveSlotItems` 反汇编确认（Windows `0x16DBA0`：`0x16DC21 cmpb $0, 0x102(%rcx)` 后 `jne 0x16DC32`，否则 `cmpl $0x270F,%edi` 且 `jl 0x16DC42`；Android `0x311AAB0`：`0x311AB64 ldrb w0,[x0,#0x102]`、`cbnz 0x311AB78`、`cmp w21,9999`、`blt 0x311AB88`）清槽条件为 `NonDuplicable != 0 || count >= 9999`；实现补回原版记录器调用并仅在该条件清槽。
+
+## 3.2 ItemDurability 真实方块解析
+
+`ItemDurability` 的 vtable 补丁回调每次按 `value & 0x3FF` 调用 `gs_block_for_contents` 解析当前方块表中 `Block` 并确认与虚调用接收者地址一致，不跨帧保存裸 `Block` 指针（D5）；方块表解析失败或规则异常时错误写入错误输出，`GetDamage` 返回 0、`SetDamage` 原样返回输入值，不回退到会覆盖自定义数据位的原版编解码。
+
+方块值是原版 32 位位模式（bit 14..31 为 18 bit data），bit 31 置位的负 `int` 是合法方块值：宿主 `SetDamage` 使用独立状态导出（`SuAPI_ItemDurabilitySetDamageV2(value, damage, &result)`，1 成功/0 无规则/-1 错误）携带结果，不把负值当错误；`ItemProcessing.Process` 与 `ItemAim` 的 ViewValue/ExpectedWritebackValue/FinalValue/ProjectileValue 也按原样 32 位位模式处理（不再拒绝负 `int`）。
 
 ## 4. ItemDurability（bit 19，方案 B：原版耐久编解码）
 

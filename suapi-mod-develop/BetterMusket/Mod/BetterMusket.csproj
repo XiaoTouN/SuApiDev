@@ -5,6 +5,6 @@
     <SuAPIFeature>ItemProcessing;ItemAim;ItemDurability</SuAPIFeature>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="SuAPI.SDK" Version="0.3.9" />
+    <PackageReference Include="SuAPI.SDK" Version="0.3.12" />
   </ItemGroup>
 </Project>
