@@ -1,0 +1,20 @@
+Created D:\workspace\SuApiDev\repos\SurvivalcraftSuAPI\build\windows-build-405f8199ba914147ba057e6b9f54c6f2\SuAPI.GameLink (199,712 bytes, SHA-256 a76505e1c6248f77a22b60ffd1aac5baf251461dad81ec4b461b659bdf203cd6).
+Created D:\workspace\SuApiDev\repos\SurvivalcraftSuAPI\build\windows-build-405f8199ba914147ba057e6b9f54c6f2\SuAPI.ConsoleLink (200,422 bytes, SHA-256 fbd4bf6b3549b05b68d6aba9804cd575740c1805b4a5049214cc3504d73967fc).
+Built shared SuAPI font: 10816 glyphs, 7475 kerning pairs, 5 keys.
+  正在确定要还原的项目…
+  已还原 D:\workspace\SuApiDev\repos\SurvivalcraftSuAPI\source\launcher\SuAPI.csproj (用时 244 毫秒)。
+  SuAPI -> D:\workspace\SuApiDev\repos\SurvivalcraftSuAPI\build\windows-build-405f8199ba914147ba057e6b9f54c6f2\artifacts\bin\SuAPI\release_win-x64\SuAPI.dll
+  Generating native code
+  SuAPI -> D:\workspace\SuApiDev\repos\SurvivalcraftSuAPI\build\windows-build-405f8199ba914147ba057e6b9f54c6f2\launcher\
+  正在确定要还原的项目…
+  已还原 D:\workspace\SuApiDev\repos\SurvivalcraftSuAPI\source\native\SuAPI.ModManager\SuAPI.ModManager.csproj (用时 265 毫秒)。
+  已还原 D:\workspace\SuApiDev\repos\SurvivalcraftSuAPI\source\native\Pk2Content\SuAPI.Pk2Content.csproj (用时 265 毫秒)。
+  已还原 D:\workspace\SuApiDev\repos\SurvivalcraftSuAPI\source\windows\SuAPI.WindowsHost.csproj (用时 265 毫秒)。
+  SuAPI.ModManager -> D:\workspace\SuApiDev\repos\SurvivalcraftSuAPI\build\windows-build-405f8199ba914147ba057e6b9f54c6f2\artifacts\bin\SuAPI.ModManager\release\SuAPI.ModManager.dll
+  SuAPI.Pk2Content -> D:\workspace\SuApiDev\repos\SurvivalcraftSuAPI\build\windows-build-405f8199ba914147ba057e6b9f54c6f2\artifacts\bin\SuAPI.Pk2Content\release\SuAPI.Pk2Content.dll
+  SuAPI.WindowsHost -> D:\workspace\SuApiDev\repos\SurvivalcraftSuAPI\build\windows-build-405f8199ba914147ba057e6b9f54c6f2\artifacts\bin\SuAPI.WindowsHost\release_win-x64\SuAPI.WindowsHost.dll
+  Generating native code
+ILC : Trim analysis warning IL2075: Hjg.Pngcs.Chunks.PngChunk.FactoryFromId(String,ImageInfo): 'this' argument does not satisfy 'DynamicallyAccessedMemberTypes.PublicConstructors', 'DynamicallyAccessedMemberTypes.NonPublicConstructors' in call to 'System.Reflection.TypeInfo.DeclaredConstructors.get'. The return value of method 'System.Collections.Generic.Dictionary`2<String,Type>.Item.get' does not have matching annotations. The source value must declare at least the same requirements as those declared on the target location it is assigned to. [D:\workspace\SuApiDev\repos\SurvivalcraftSuAPI\source\windows\SuAPI.WindowsHost.csproj]
+    正在创建库 D:\workspace\SuApiDev\repos\SurvivalcraftSuAPI\build\windows-build-405f8199ba914147ba057e6b9f54c6f2\artifacts\bin\SuAPI.WindowsHost\release_win-x64\native\SuAPI.WindowsHost.lib 和对象 D:\workspace\SuApiDev\repos\SurvivalcraftSuAPI\build\windows-build-405f8199ba914147ba057e6b9f54c6f2\artifacts\bin\SuAPI.WindowsHost\release_win-x64\native\SuAPI.WindowsHost.exp
+  SuAPI.WindowsHost -> D:\workspace\SuApiDev\repos\SurvivalcraftSuAPI\build\windows-build-405f8199ba914147ba057e6b9f54c6f2\native\
+Created Windows launcher and runtime in D:\workspace\SuApiDev\repos\SurvivalcraftSuAPI\build\release\Windows. Build files are in D:\workspace\SuApiDev\repos\SurvivalcraftSuAPI\build\windows-build-405f8199ba914147ba057e6b9f54c6f2.

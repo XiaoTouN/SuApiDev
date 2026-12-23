@@ -1,0 +1,7 @@
+[SuAPI] [SceneBuilder] loaded
+[SuAPI] [SceneBuilder] scene already present
+[SuAPI] [SceneBuilder] C2 already present
+[SuAPI] [SceneBuilder] REPORT A farmland=0x38A8 above=0x3800 dispenser=0x340D8
+[SuAPI] [SceneBuilder] REPORT B [ -1,-1]=0x1BCA8 [ 0,-1]=0x1BCA8 [ 1,-1]=0x1BCA8 [ -1,0]=0x1BCA8 [ 0,0]=0x1B8A8 [ 1,0]=0x1BCA8 [ -1,1]=0x1BCA8 [ 0,1]=0x1BCA8 [ 1,1]=0x1BCA8
+[SuAPI] [SceneBuilder] REPORT C x-146=0x3C00 x-145=0x3C00 x-144=0x3C00 x-143=0x23CED x-142=0x3C00 x-141=0x2C0D8 x-140=0x1700C x-139=0x1300C pistonAbove=0x3C00
+[SuAPI] [SceneBuilder] REPORT C2 x-146=0x3C00 x-145=0x23CED x-144=0x2C0D8 x-143=0x3C00 x-142=0x3C00 x-141=0x3C00 switch=0x23C8D

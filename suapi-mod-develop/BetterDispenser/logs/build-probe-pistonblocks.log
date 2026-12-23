@@ -1,0 +1,20 @@
+  正在确定要还原的项目…
+  已还原 D:\workspace\SuApiDev\suapi-mod-develop\BetterDispenser\probes\PistonBlocksProbe\PistonBlocksProbe.csproj (用时 466 毫秒)。
+    Determining projects to restore...
+    Restored D:\workspace\SuApiDev\suapi-mod-develop\BetterDispenser\probes\PistonBlocksProbe\PistonBlocksProbe.csproj (in 219 ms).
+    PistonBlocksProbe -> C:\Users\XiaoTou\AppData\Local\Temp\SuAPI-build-f_7qqprh\win-x64\artifacts\bin\PistonBlocksProbe\release_win-x64\PistonBlocksProbe.dll
+    Generating native code
+      正在创建库 C:\Users\XiaoTou\AppData\Local\Temp\SuAPI-build-f_7qqprh\win-x64\artifacts\bin\PistonBlocksProbe\release_win-x64\native\PistonBlocksProbe.lib 和对象 C:\Users\XiaoTou\AppData\Local\Temp\SuAPI-build-f_7qqprh\win-x64\artifacts\bin\PistonBlocksProbe\release_win-x64\native\PistonBlocksProbe.exp
+    PistonBlocksProbe -> C:\Users\XiaoTou\AppData\Local\Temp\SuAPI-build-f_7qqprh\win-x64\native\
+    Determining projects to restore...
+    Restored D:\workspace\SuApiDev\suapi-mod-develop\BetterDispenser\probes\PistonBlocksProbe\PistonBlocksProbe.csproj (in 214 ms).
+    PistonBlocksProbe -> C:\Users\XiaoTou\AppData\Local\Temp\SuAPI-build-f_7qqprh\android-arm64\artifacts\bin\PistonBlocksProbe\release_android-arm64\libPistonBlocksProbe.dll
+    Generating native code
+    PistonBlocksProbe -> C:\Users\XiaoTou\AppData\Local\Temp\SuAPI-build-f_7qqprh\android-arm64\native\
+  D:\workspace\SuApiDev\suapi-mod-develop\BetterDispenser\probes\PistonBlocksProbe\bin\Release\[SuAPI]PistonBlocksProbe.scmod
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:00:14.84

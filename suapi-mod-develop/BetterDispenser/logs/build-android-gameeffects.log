@@ -1,0 +1,38 @@
+Built shared SuAPI font: 10816 glyphs, 7475 kerning pairs, 5 keys.
+  正在确定要还原的项目…
+  已还原 D:\workspace\SuApiDev\repos\SurvivalcraftSuAPI\source\native\SuAPI.ModManager\SuAPI.ModManager.csproj (用时 106 毫秒)。
+  已还原 D:\workspace\SuApiDev\repos\SurvivalcraftSuAPI\source\native\Pk2Content\SuAPI.Pk2Content.csproj (用时 190 毫秒)。
+  已还原 D:\workspace\SuApiDev\repos\SurvivalcraftSuAPI\source\native\AndroidHost\SuAPI.AndroidHost.csproj (用时 197 毫秒)。
+  SuAPI.Pk2Content -> D:\workspace\SuApiDev\repos\SurvivalcraftSuAPI\build\android-c81e13669a1a45f7b31693124d8825e4\host-artifacts\bin\SuAPI.Pk2Content\release\SuAPI.Pk2Content.dll
+  SuAPI.ModManager -> D:\workspace\SuApiDev\repos\SurvivalcraftSuAPI\build\android-c81e13669a1a45f7b31693124d8825e4\host-artifacts\bin\SuAPI.ModManager\release\SuAPI.ModManager.dll
+  SuAPI.AndroidHost -> D:\workspace\SuApiDev\repos\SurvivalcraftSuAPI\build\android-c81e13669a1a45f7b31693124d8825e4\host-artifacts\bin\SuAPI.AndroidHost\release_android-arm64\libSuAPIAndroidHost.dll
+  Generating native code
+ILC : Trim analysis warning IL2075: Hjg.Pngcs.Chunks.PngChunk.FactoryFromId(String,ImageInfo): 'this' argument does not satisfy 'DynamicallyAccessedMemberTypes.PublicConstructors', 'DynamicallyAccessedMemberTypes.NonPublicConstructors' in call to 'System.Reflection.TypeInfo.DeclaredConstructors.get'. The return value of method 'System.Collections.Generic.Dictionary`2<String,Type>.Item.get' does not have matching annotations. The source value must declare at least the same requirements as those declared on the target location it is assigned to. [D:\workspace\SuApiDev\repos\SurvivalcraftSuAPI\source\native\AndroidHost\SuAPI.AndroidHost.csproj]
+  SuAPI.AndroidHost -> D:\workspace\SuApiDev\repos\SurvivalcraftSuAPI\build\android-c81e13669a1a45f7b31693124d8825e4\android-host\
+Android adapter: 14672 bytes, 12072 literal bytes. Verified 64500432 linked bytes.
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=SuAPI Dev, OU=Local, O=SuAPI Fork, C=CN
+Signer #1 certificate SHA-256 digest: cfd336657c1d5b2a1caf938fc830c2bfb857efdfaa5199fa3be565a057badd51
+Signer #1 certificate SHA-1 digest: e2f7e533977236492a2ade0b1065ceb4b2a5efe2
+Signer #1 certificate MD5 digest: fa0476bf3b7f1ac7b3deb4ca0b34340d
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: a412e87df39e1f3ed80365a4d70fcfdb140a7b4712d7f274d6b757d47afbaea7
+Signer #1 public key SHA-1 digest: 4c83c6f0d67c14971c03b7993b8dd8cab12b741c
+Signer #1 public key MD5 digest: a5da2d0e3c93f0f7ee62550c90e586f7
+package: name='com.candyrufusgames.survivalcraft2su' versionCode='30003' versionName='0.3.0.3' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+application-label:'SuAPI'
+launchable-activity: name='com.candyrufusgames.survivalcraft2su.LauncherActivity'  label='' icon=''
+native-code: 'arm64-v8a'
+
+[32;1mAlgorithm : [0mSHA256
+[32;1mHash      : [0mD652E1B8982E2ECB0F583E235CD89AA767D6A3191012B0DBAD4F7CC025C2551A
+[32;1mPath      : [0mD:\workspace\SuApiDev\repos\SurvivalcraftSuAPI\build\release\Android\SuAPI.Apk
+

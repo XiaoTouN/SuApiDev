@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod>
+    <ModInfo>
+        <Identifier>ItemProcessingProbe</Identifier>
+        <LocalizedName>
+            <Text lang="en_US">ItemProcessing Probe</Text>
+            <Text lang="zh_CN">ItemProcessing 探针</Text>
+        </LocalizedName>
+        <Version>1.0.0</Version>
+        <APIVersion>0.3.0.0</APIVersion>
+        <IsMergeLib>false</IsMergeLib>
+        <Asset><ContentRoot>Content</ContentRoot></Asset>
+    </ModInfo>
+    <Dependencies />
+</Mod>

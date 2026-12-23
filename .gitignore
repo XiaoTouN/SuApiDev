@@ -1,0 +1,43 @@
+# IDE / editor local state
+.openidea/
+.idea/
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Independent nested git repositories (SuAPIMod reference, SurvivalcraftSuAPI fork)
+/repos/
+
+# Local tooling inputs: proprietary game binaries, prepared libraries, signing keys
+/tools/android-prepared/
+/tools/inputs/
+/tools/keys/
+/tools/*.apk
+/tools/*.APK
+/tools/*.log
+/tools/*.bin
+
+# .NET build outputs and packaged mod artifacts
+**/bin/
+**/obj/
+**/dist/
+*.scmod
+*.nupkg
+
+# Temporary dumps and caches
+*.tmp
+*.tmp.bin
+android_hydrated*.bin
+__pycache__/
+*.py[cod]
+
+# Secrets and signing material
+*.p12
+*.pfx
+*.dpapi
+*.jks
+*.keystore
+*.pem
+*.key
+.env

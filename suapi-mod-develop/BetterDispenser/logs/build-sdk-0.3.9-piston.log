@@ -1,0 +1,7 @@
+  正在确定要还原的项目…
+  已还原 D:\workspace\SuApiDev\repos\SurvivalcraftSuAPI\source\native\SuAPI.ModManager\SuAPI.ModManager.csproj (用时 84 毫秒)。
+  已还原 D:\workspace\SuApiDev\repos\SurvivalcraftSuAPI\source\sdk\generator\SuAPI.Generator.csproj (用时 87 毫秒)。
+  SuAPI.ModManager -> D:\workspace\SuApiDev\repos\SurvivalcraftSuAPI\build\sdk-6bfb3831dff94f5b835dc12b144e4b2f\artifacts\bin\SuAPI.ModManager\release\SuAPI.ModManager.dll
+  SuAPI.Generator -> D:\workspace\SuApiDev\repos\SurvivalcraftSuAPI\build\sdk-6bfb3831dff94f5b835dc12b144e4b2f\artifacts\bin\SuAPI.Generator\release\SuAPI.Generator.dll
+  已成功创建包“D:\workspace\SuApiDev\repos\SurvivalcraftSuAPI\build\sdk-6bfb3831dff94f5b835dc12b144e4b2f\package\SuAPI.SDK.0.3.9.nupkg”。
+Created SuAPI SDK in D:\workspace\SuApiDev\repos\SurvivalcraftSuAPI\build\release\SDK.

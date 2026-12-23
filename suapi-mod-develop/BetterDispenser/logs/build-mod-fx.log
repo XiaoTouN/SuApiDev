@@ -1,0 +1,20 @@
+  正在确定要还原的项目…
+  已还原 D:\workspace\SuApiDev\suapi-mod-develop\BetterDispenser\Mod\BetterDispenser.csproj (用时 534 毫秒)。
+    Determining projects to restore...
+    Restored D:\workspace\SuApiDev\suapi-mod-develop\BetterDispenser\Mod\BetterDispenser.csproj (in 231 ms).
+    BetterDispenser -> C:\Users\XiaoTou\AppData\Local\Temp\SuAPI-build-chcr_tiy\win-x64\artifacts\bin\BetterDispenser\release_win-x64\BetterDispenser.dll
+    Generating native code
+      正在创建库 C:\Users\XiaoTou\AppData\Local\Temp\SuAPI-build-chcr_tiy\win-x64\artifacts\bin\BetterDispenser\release_win-x64\native\BetterDispenser.lib 和对象 C:\Users\XiaoTou\AppData\Local\Temp\SuAPI-build-chcr_tiy\win-x64\artifacts\bin\BetterDispenser\release_win-x64\native\BetterDispenser.exp
+    BetterDispenser -> C:\Users\XiaoTou\AppData\Local\Temp\SuAPI-build-chcr_tiy\win-x64\native\
+    Determining projects to restore...
+    Restored D:\workspace\SuApiDev\suapi-mod-develop\BetterDispenser\Mod\BetterDispenser.csproj (in 217 ms).
+    BetterDispenser -> C:\Users\XiaoTou\AppData\Local\Temp\SuAPI-build-chcr_tiy\android-arm64\artifacts\bin\BetterDispenser\release_android-arm64\libBetterDispenser.dll
+    Generating native code
+    BetterDispenser -> C:\Users\XiaoTou\AppData\Local\Temp\SuAPI-build-chcr_tiy\android-arm64\native\
+  D:\workspace\SuApiDev\suapi-mod-develop\BetterDispenser\Mod\bin\Release\[SuAPI]BetterDispenser.scmod
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:00:19.27

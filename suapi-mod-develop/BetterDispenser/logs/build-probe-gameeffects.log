@@ -1,0 +1,20 @@
+  正在确定要还原的项目…
+  已还原 D:\workspace\SuApiDev\suapi-mod-develop\BetterDispenser\probes\GameEffectsProbe\GameEffectsProbe.csproj (用时 277 毫秒)。
+    Determining projects to restore...
+    Restored D:\workspace\SuApiDev\suapi-mod-develop\BetterDispenser\probes\GameEffectsProbe\GameEffectsProbe.csproj (in 224 ms).
+    GameEffectsProbe -> C:\Users\XiaoTou\AppData\Local\Temp\SuAPI-build-i37s1nf8\win-x64\artifacts\bin\GameEffectsProbe\release_win-x64\GameEffectsProbe.dll
+    Generating native code
+      正在创建库 C:\Users\XiaoTou\AppData\Local\Temp\SuAPI-build-i37s1nf8\win-x64\artifacts\bin\GameEffectsProbe\release_win-x64\native\GameEffectsProbe.lib 和对象 C:\Users\XiaoTou\AppData\Local\Temp\SuAPI-build-i37s1nf8\win-x64\artifacts\bin\GameEffectsProbe\release_win-x64\native\GameEffectsProbe.exp
+    GameEffectsProbe -> C:\Users\XiaoTou\AppData\Local\Temp\SuAPI-build-i37s1nf8\win-x64\native\
+    Determining projects to restore...
+    Restored D:\workspace\SuApiDev\suapi-mod-develop\BetterDispenser\probes\GameEffectsProbe\GameEffectsProbe.csproj (in 255 ms).
+    GameEffectsProbe -> C:\Users\XiaoTou\AppData\Local\Temp\SuAPI-build-i37s1nf8\android-arm64\artifacts\bin\GameEffectsProbe\release_android-arm64\libGameEffectsProbe.dll
+    Generating native code
+    GameEffectsProbe -> C:\Users\XiaoTou\AppData\Local\Temp\SuAPI-build-i37s1nf8\android-arm64\native\
+  D:\workspace\SuApiDev\suapi-mod-develop\BetterDispenser\probes\GameEffectsProbe\bin\Release\[SuAPI]GameEffectsProbe.scmod
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:00:14.62
