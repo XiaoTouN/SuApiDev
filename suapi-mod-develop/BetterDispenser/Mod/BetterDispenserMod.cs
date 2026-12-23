@@ -32,13 +32,13 @@ public sealed class BetterDispenserMod : ModBase
 
     public override void OnLoad(IModEventBus eventBus, IModInjector modInjector)
     {
-        ProjectileHits.Hit += OnHit;
+        ProjectileBehaviorHits.Hit += OnHit;
         _piston = PistonBlocks.RegisterContainer(BlockDispenser);
     }
 
     public override void OnUnload()
     {
-        ProjectileHits.Hit -= OnHit;
+        ProjectileBehaviorHits.Hit -= OnHit;
         _piston?.Dispose();
         _piston = null;
     }
@@ -110,7 +110,7 @@ public sealed class BetterDispenserMod : ModBase
         if (!s_fxEnabled) return;
         try
         {
-            GameEffects.PlaySound("Audio/Impacts/Dirt", hit.X, hit.Y, hit.Z, 0.5f, 3.0f, 0.0f,
+            GameEffects.PlayRandomSound("Audio/Impacts/Dirt", hit.X, hit.Y, hit.Z, 0.5f, 3.0f, 0.0f,
                 autoDelay: true, priority: 3);
             GameEffects.SpawnDebris(hit.Value, hit.X + 0.5f, hit.Y + 1.5f, hit.Z + 0.5f, 1.25f);
         }

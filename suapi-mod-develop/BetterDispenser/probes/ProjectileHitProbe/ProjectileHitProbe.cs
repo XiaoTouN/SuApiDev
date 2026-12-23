@@ -13,15 +13,15 @@ public sealed class ProjectileHitProbe : ModBase
 
     public override void OnLoad(IModEventBus eventBus, IModInjector modInjector)
     {
-        ProjectileHits.Hit += OnHit;
-        ProjectileHits.Hit += OnAudit;
-        Log("Probe loaded: subscribed two handlers to ProjectileHits.Hit.");
+        ProjectileBehaviorHits.Hit += OnHit;
+        ProjectileBehaviorHits.Hit += OnAudit;
+        Log("Probe loaded: subscribed two handlers to ProjectileBehaviorHits.Hit.");
     }
 
     public override void OnUnload()
     {
-        ProjectileHits.Hit -= OnHit;
-        ProjectileHits.Hit -= OnAudit;
+        ProjectileBehaviorHits.Hit -= OnHit;
+        ProjectileBehaviorHits.Hit -= OnAudit;
         Log($"Probe unloaded. hits={s_hits} audits={s_audits} plants={s_plants} consumes={s_consumes}");
     }
 

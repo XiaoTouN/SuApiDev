@@ -11,20 +11,20 @@ public sealed class GameEffectsProbe : ModBase
 
     public override void OnLoad(IModEventBus eventBus, IModInjector modInjector)
     {
-        ProjectileHits.Hit += OnHit;
-        Log("Probe loaded: subscribed to ProjectileHits.Hit for GameEffects.");
+        ProjectileBehaviorHits.Hit += OnHit;
+        Log("Probe loaded: subscribed to ProjectileBehaviorHits.Hit for GameEffects.");
         try
         {
-            GameEffects.PlaySound("", 0, 0, 0, 1);
-            Log("invalid PlaySound was not rejected.");
+            GameEffects.PlayRandomSound("", 0, 0, 0, 1);
+            Log("invalid PlayRandomSound was not rejected.");
         }
         catch (ArgumentException)
         {
-            Log("invalid PlaySound rejected.");
+            Log("invalid PlayRandomSound rejected.");
         }
         catch (Exception error)
         {
-            Log($"invalid PlaySound threw {error.GetType().Name}: {error.Message}");
+            Log($"invalid PlayRandomSound threw {error.GetType().Name}: {error.Message}");
         }
         try
         {
@@ -43,7 +43,7 @@ public sealed class GameEffectsProbe : ModBase
 
     public override void OnUnload()
     {
-        ProjectileHits.Hit -= OnHit;
+        ProjectileBehaviorHits.Hit -= OnHit;
         Log($"Probe unloaded. hits={s_hits} ok={s_ok} failed={s_failed}");
     }
 
@@ -53,7 +53,7 @@ public sealed class GameEffectsProbe : ModBase
         int value = hit.Value;
         try
         {
-            GameEffects.PlaySound(DirtSound, hit.X, hit.Y, hit.Z, 0.5f, 3.0f, 0.0f,
+            GameEffects.PlayRandomSound(DirtSound, hit.X, hit.Y, hit.Z, 0.5f, 3.0f, 0.0f,
                 autoDelay: true, priority: 3);
             GameEffects.SpawnDebris(value, hit.X + 0.5f, hit.Y + 1.5f, hit.Z + 0.5f, 1.25f);
             // P0-1: a block value with data/light bits (>= 1024) must still resolve its contents.
