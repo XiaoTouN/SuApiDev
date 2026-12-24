@@ -4,6 +4,6 @@
     <SuAPIFeature>ProjectileHit;GameEffects</SuAPIFeature>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="SuAPI.SDK" Version="0.3.12" />
+    <PackageReference Include="SuAPI.SDK" Version="0.3.16" />
   </ItemGroup>
 </Project>

@@ -1,0 +1,22 @@
+[SuAPI] [MovingBlocksProbe] loaded: subscribed MovingBlocks events.
+[SuAPI] [PcReworkTest] loaded
+[SuAPI] [MovingBlocksProbe] entity added block=(-6,68,610) type=0x26E5180 inventory=True
+[SuAPI] [MovingBlocksProbe] entity added block=(132,68,847) type=0x26E4A78 inventory=True
+[SuAPI] [MovingBlocksProbe] entity added block=(-80,69,636) type=0x26E5180 inventory=True
+[SuAPI] [MovingBlocksProbe] entity added block=(-83,69,636) type=0x26E5180 inventory=True
+[SuAPI] [MovingBlocksProbe] entity added block=(-155,82,450) type=0x26E5180 inventory=True
+[SuAPI] [PcReworkTest] EVT entity-added (-155,82,450) type=0x26E5180 slots=8
+[SuAPI] [MovingBlocksProbe] entity added block=(-148,82,450) type=0x26E5180 inventory=True
+[SuAPI] [MovingBlocksProbe] entity added block=(-141,80,450) type=0x26E5180 inventory=True
+[SuAPI] [MovingBlocksProbe] entity added block=(-144,80,452) type=0x26E5180 inventory=True
+[SuAPI] [MovingBlocksProbe] entity added block=(-154,80,447) type=0x26E5180 inventory=True
+[SuAPI] [PcReworkTest] EVT entity-added (-154,80,447) type=0x26E5180 slots=8 s0=0xADx1 s1=0x66x2
+[SuAPI] [MovingBlocksProbe] entity added block=(-155,80,447) type=0x26E5180 inventory=True
+[SuAPI] [PcReworkTest] EVT entity-added (-155,80,447) type=0x26E5180 slots=8 s0=0xADx2 s1=0x66x1
+[SuAPI] [MovingBlocksProbe] entity added block=(-155,80,449) type=0x26E5180 inventory=True
+[SuAPI] [PcReworkTest] EVT entity-added (-155,80,449) type=0x26E5180 slots=8 s0=0xADx4
+[SuAPI] [MovingBlocksProbe] entity added block=(-155,80,448) type=0x26E5180 inventory=True
+[SuAPI] [PcReworkTest] EVT entity-added (-155,80,448) type=0x26E5180 slots=8
+[SuAPI] [MovingBlocksProbe] entity added block=(-156,80,451) type=0x26E4A78 inventory=True
+[SuAPI] [PcReworkTest] EVT entity-added (-156,80,451) type=0x26E4A78 slots=16 s0=0xADx3
+[SuAPI] [PcReworkTest] REPORT reload chain: -157=0x260ED -156=0x220EE -155=0xD8 -154=0xD8 -153=0x2000 empty: -157=0x260ED -156=0x220EE -155=0xD8 -154=0x2000 sticky: -157=0x2E0ED -156=0x260EE -155=0xD8 -154=0x2000 chest: -157=0x220ED -156=0x2D -155=0x2000 -154=0x2000 pickCell=0x2000 sw: c=0x1E08D e=0x1E08D s=0x2208D h=0x1E08D

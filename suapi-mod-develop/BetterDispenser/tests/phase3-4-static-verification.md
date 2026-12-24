@@ -1,4 +1,6 @@
 # Phase 3 / Phase 4 构建与静态验证记录（2026-12-23）
+> **历史记录（已废弃方案）**：文中 `PistonBlocks` 特性已按 PR #15 评审删除；当前实现与验收见 `tests/pr15-rework-verification.md`。
+
 
 > 仅记录已完成并实际验证的步骤。活塞运行验收（旧 §8.5 全部用例）尚未执行，对应 checklist 保持未勾选。
 

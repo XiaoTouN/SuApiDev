@@ -29,7 +29,7 @@ D:\workspace\SuApiDev\
 | `repos/SurvivalcraftSuAPI/source/sdk/features/`、`runtime/`、`ui/`、`updates/`、`world/` | 各特性的实际 SDK 实现，查 API 行为的最终依据 |
 | `repos/SurvivalcraftSuAPI/source/BuildModSdk.ps1` | 从源码生成当前版本 `SuAPI.SDK.<版本>.nupkg`（输出到该仓库 `build/release/SDK/`） |
 | `repos/SurvivalcraftSuAPI/AGENTS.md` | SuAPI 仓库自身的开发规则；仅修改 SDK/引擎时相关 |
-| `MANUAL_TESTING.md` | Windows / Android 手动测试流程、备份恢复、日志/截图与清理要求 |
+| `MANUAL_TESTING.md` | Windows / Android 手动测试流程、备份恢复与清理说明（供准备测试环境参考） |
 
 > 注意：SuAPI 仓库 `doc/` 目录被 `.gitignore` 忽略，本地克隆里可能不存在，以源码与 `sdk/README.md` 为准。
 
@@ -86,7 +86,7 @@ D:\workspace\SuApiDev\
    ```
    SDK 依次发布 `win-x64` 与 `android-arm64` 原生库，检查导出符号、ZIP 条目与 Android 16 KiB 对齐，输出 `bin\Release\[SuAPI]<名称>.scmod`。
    可选参数：`-p:SuAPINdk=<NDK目录>`（否则读 `ANDROID_NDK_ROOT` / `ANDROID_NDK_HOME`）、`-p:SuAPIOutput=<成品目录>`。
-6. **安装测试**：Windows 把 `.scmod` 放到 SuAPI 启动器同级 `Mods\`；Android 在游戏内 Manage 导入或放到 SuAPI 的 `files/Mods/`。同一份 `.scmod` 双端通用。
+6. **准备测试环境并打开游戏**：Windows 把 `.scmod` 放到 SuAPI 启动器同级 `Mods\`；Android 在游戏内 Manage 导入或放到 SuAPI 的 `files/Mods/`。同一份 `.scmod` 双端通用。开发完成后由智能体准备测试环境并打开游戏，具体测试工作交由人工进行。
 
 ### 构建环境要求
 
@@ -161,7 +161,7 @@ D:\workspace\SuApiDev\
 
 - **A1 归属**：Mod 专属代码、规则、资源、测试与说明只能放在 `suapi-mod-develop/<ModName>/`。不得写入 `repos/SuAPIMod/`（只读参考），不得把某个 Mod 的玩法规则、方块 ID、配方或文案写进 `repos/SurvivalcraftSuAPI/`（宿主扩展必须通用，见 D0）。
 - **A2 命名一致**：工程目录、`.csproj` / `AssemblyName`、入口类、`ModInfo.xml` 的 `<Identifier>` 使用同一名称（`Identifier` 满足 `[A-Za-z0-9][A-Za-z0-9._-]{0,127}`）。一个包只能有一个顶级 `ModBase` 子类。
-- **A3 标准目录**：`<ModName>/Mod/`（主工程，含 `Content/`、`icon.png`、`ModInfo.xml`）；`probes/`（每项独立工程，验证用探针，不编入主包）；`tests/`（验收记录）；`logs/`（构建与验收日志）；`docs/`（设计/交接/逆向依据）；`scripts/`（可选测试脚本）；`dist/`（仅最终 `.scmod`）。开发辅助 Mod（场景搭建、调试探针）不得进入 `dist/` 或发布包。
+- **A3 标准目录**：`<ModName>/Mod/`（主工程，含 `Content/`、`icon.png`、`ModInfo.xml`）；`probes/`（可选，每项独立工程，验证用探针，不编入主包）；`logs/`（构建日志）；`docs/`（设计/交接/逆向依据）；`scripts/`（可选辅助脚本）；`dist/`（仅最终 `.scmod`）。开发辅助 Mod（场景搭建、调试探针）不得进入 `dist/` 或发布包。
 - **A4 修改边界**：只修改任务涉及的文件。删除公开方法/类型前全局搜索残留引用。未经用户明确指令不执行 `git commit` / `git push`。被跟踪文件不得写入设备地址、账号、密码、令牌、内网地址等私有数据。
 - **A5 文本格式**：说明、源码、脚本统一 CRLF；禁止在最终交付包中残留诊断日志、临时测试文件或构建中间产物。
 
@@ -182,7 +182,7 @@ D:\workspace\SuApiDev\
 - **C4 完整实现、禁止兜底**：按设计完整实现功能，禁止临时方案、静默降级、Android 空桩、把失败当成功。无法实现或参数非法时必须抛出异常或返回明确错误并在错误输出中给出可定位信息。唯一例外是用户明确批准的临时措施，必须在代码注释写明 `临时｜批准：<日期>｜移除条件：<条件>` 并尽快移除。
 - **C5 世界与参数校验**：写地形必须通过官方 API 并确认权威世界、坐标范围（如 Y 0..255）、区块/方块状态；读失败或写入失败按 API 契约处理，不得吞异常。只改必要的数据位，遵守“仅变化时写入”等语义。可选开关（如 `no_fx.flag`）只影响可选表现，不得影响核心逻辑；开关读取失败必须记录错误。
 - **C6 错误处理**：回调处理函数应让核心状态修改与外层行为保持一致；仅对可恢复的可选副作用捕获异常并 `Console.Error.WriteLine` 报告，不得捕获所有异常后静默忽略。多 Mod 情况下单个处理函数异常不得阻断其它 Mod 的派发。
-- **C7 日志纪律**：最终 Mod 不保留诊断日志、逐帧日志、旧式日志文件；只保留错误输出（`Console.Error` 或宿主日志）。开发期宿主诊断使用 `OutputDebugString` / logcat，验证完成立即移除。测试证据统一放 `tests/` 与 `logs/`，并在交付前清除临时日志。
+- **C7 日志纪律**：最终 Mod 不保留诊断日志、逐帧日志、旧式日志文件；只保留错误输出（`Console.Error` 或宿主日志）。开发期宿主诊断使用 `OutputDebugString` / logcat，验证完成立即移除；交付前清除临时日志。
 - **C8 禁止 Mod 侧内存补丁**：Mod 不得自行修改游戏内存、打钩子或绕过 SDK 访问游戏对象；需要通用能力时在 `repos/SurvivalcraftSuAPI/` 实现通用特性（见 D 节），Mod 只保留规则与调用逻辑。关键逻辑注释标注 `// Source: 文件名:类名.方法名`。
 
 ### D. 扩展 SuAPI 源码（SDK / 宿主）准则
@@ -209,25 +209,25 @@ D:\workspace\SuApiDev\
   - 从**游戏托管代码**直接挂钩进入 C 时，线程仍处于游戏运行时的 managed/cooperative 状态：不得直接调用 `game->enter`（会触发 NativeAOT fail-fast/SIGABRT）。必须先做 managed→native 的 P/Invoke 转换再调用游戏函数：Windows `RhpPInvoke` `0xa82010` / `RhpPInvokeReturn` `0xa82060`（0x28 字节 transition frame）；Android `RhpPInvoke` `0x2b1f480` / `RhpPInvokeReturn` `0x2b1f4c0`（0x28 字节、16 字节对齐 frame）。转换前后必须配对，异常/提前返回也要恢复。
   - 需要在托管函数入口捕获子系统/对象指针时，使用 mmap/VirtualAlloc 的小型 trampoline：只保存寄存器/原前导指令并跳回原函数 + 长度，禁止破坏参数、栈和返回地址；恢复钩子时同时释放 trampoline。
   - 钩子回调必须尽量小且不分配；禁止在回调帧内做长时间工作或阻塞等待。Windows x64 / Android AArch64 的参数与浮点寄存器布局必须按实际反汇编核对，不得混用两套 ABI。
-- **D6 构建与验证**：
+- **D6 构建与测试交接**：
   - 修改宿主 C 后至少以构建脚本的 `-Wall -Wextra -Werror` 通过 Windows/MSVC 与 Android clang 编译；新增导出/符号需核对 `SuAPI_*V1`、库导出表、ZIP 结构与 Android 对齐。构建脚本输出目录必须事先不存在。
-  - 新特性必须先写最小探针 Mod（`probes/<Name>Probe/`）在**Windows 与 Android 真机**上运行验证：正向路径、非法/缺失参数、多 Mod 共享、`OnUnload` 后恢复、存档重进、以及与联机广播相关的用例。仅构建/静态检查通过不得宣称运行验收通过。
-  - 宿主/SDK 改动后确认现有 SDK 特性与官方示例无回归；在 `tests/` 记录主机/设备、版本、输入场景、预期/实际、日志与截图路径。
+  - 开发完成后，由智能体准备测试环境并打开游戏；具体测试工作交由人工进行。智能体不得自行执行游戏内/真机测试，也不得以构建或静态检查结果宣称运行验收通过。
+  - 可按需编写最小探针 Mod（`probes/<Name>Probe/`）配合人工测试；测试结论由人工给出，无需编写测试记录或截图文档。
 
-### E. 测试、设备与数据安全
+### E. 测试环境准备与数据安全
 
-- **E1 测试隔离**：测试前备份游戏存档目录（如 `Worlds`、`Settings.xml`）与手机原有 Mods；测试仅在备份/独立世界进行；测试后恢复原始存档、移除测试 Mod/探针，并恢复被临时停用的系统组件（如应用市场）。
-- **E2 模拟器/真机**：ADB 远程路径命令使用 `MSYS_NO_PATHCONV=1`，避免 Git Bash 路径转换；修改存档前先完全退出游戏；安装测试 APK 后记录哈希与安装时间；不询问、不记录、不替代用户输入账号密码；临时系统设置改动必须可恢复。
-- **E3 证据记录**：验收记录放 `tests/`；关键截图（界面/场景/结果）放 `logs/` 并在报告中引用；日志中不得包含凭据或私有信息；最终发布包不得包含探针、测试辅助 Mod、调试日志或临时世界。
+- **E1 测试环境准备**：开发完成后，由智能体准备测试环境并打开游戏。准备时按 `MANUAL_TESTING.md` 备份游戏存档目录（如 `Worlds`、`Settings.xml`）与手机原有 Mods，部署构建产物，并确保测试仅在备份/独立世界进行。具体测试工作交由人工进行。
+- **E2 人工测试约定**：智能体不代替人工执行游戏内/真机测试；不询问、不记录、不替代用户输入账号密码；ADB 远程路径命令使用 `MSYS_NO_PATHCONV=1`，避免 Git Bash 路径转换；修改存档前先完全退出游戏；临时系统设置改动必须可恢复。
+- **E3 测试后清理**：测试后恢复原始存档、移除测试 Mod/探针并恢复被临时停用的系统组件；最终发布包不得包含探针、测试辅助 Mod、调试日志或临时世界。无需编写人工测试记录或保存测试截图。
 
 ### F. 交付前硬性检查清单
 
 - [ ] Mod 目录/命名/`ModInfo.xml`/`APIVersion`/`IsMergeLib=false`/`ContentRoot=Content` 合规；仅启用所需特性且与配对宿主版本一致。
 - [ ] `dotnet build -t:PackMod` 退出码 0；最终 `.scmod` 已复制到 `dist/` 且哈希与 `bin/Release` 一致；探针与测试辅助 Mod 未进入 `dist/`。
 - [ ] 代码无临时方案/空桩/静默兜底；无遗留诊断日志/逐帧日志；错误路径明确输出；关键逻辑有 Source 注释。
-- [ ] 双端宿主/SDK/Mod/探针构建通过；新增宿主代码双端编译且已验证真实运行路径；关键地址/偏移/前导字节记录在 `docs/android-nativeaot-notes.md`。
+- [ ] 双端宿主/SDK/Mod/探针构建通过；新增宿主代码双端编译通过；关键地址/偏移/前导字节记录在 `docs/android-nativeaot-notes.md`。
 - [ ] 宿主/SDK 扩展为通用能力：不含任何特定 Mod 的规则/ID/名称/开关/专属分支；Mod 专属逻辑只存在于 Mod 工程。
-- [ ] 双端运行验收记录已写入 `tests/`（含正反路径/存档/卸载；联机功能需实测或明确标注未验证）；测试环境已清理恢复。
+- [ ] 开发完成后已准备测试环境并打开游戏；具体测试工作交由人工进行。
 - [ ] 文档（README/交接/handover/变更记录）与构建脚本版本一致；CRLF 已统一；未执行任何未经用户明确指令的 `git commit` / `git push`。
 
 ## 待补充（后续迭代）

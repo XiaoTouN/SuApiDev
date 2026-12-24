@@ -1,5 +1,9 @@
 # BetterDispenser → SuAPI 迁移：交接文档
 
+> **2026-12-25 更新（活塞中途退出物品消失修复，v8）**：根因是原版 2.5.45 活塞移动期间源方块实体在移动开始时即被移除、目标实体在停止时新建，而未完成移动只随 `MovingBlockSet` 写入 `Project.xml`；`DispenserPistonCarry` 旧实现把暂存物品仅放内存，并在 `ProjectLifecycle.BeforeSave` 调用 `RecoverAll` 经 `Pickables.Add` 丢到源格，导致重新进入后新发射器为空。现改为世界目录附属文件 `BetterDispenser.carry.xml` 持久化暂存记录（`StageSave` 暂存、`FinishSave` 绑定 `Project.xml` SHA-256 提交、`FailSave` 撤销），并在重新读档后的首个 `BeforeSimulation` 用 `GameControls.WorldDirectory()` + `MovingBlocks.GetActiveSets()` 重新关联读档重建的活动移动组；`SubsystemMovingBlocks.Load` 在读档实体创建前触发的 Added 事件不再按中途位置查询源格。宿主新增通用 API `GameControls.WorldDirectory()`、`MovingBlocks.GetActiveSets()` 及 `MovingBlockSetEventArgs.TargetX/Y/Z`（SDK/宿主仍为 0.3.16，需使用本次重建产物）。
+>
+> **2026-12-24 更新（PR #15 评审整改，v7）**：宿主 `PistonBlocks` 特性（bit 15）已按评审意见删除；通用宿主能力改为 `MovingBlocks`（bit 20，SDK/宿主 **0.3.16**）：`IsBlockMovable` 回调、`MovingBlockSetAdded/Removed`、`EntityAdded/Removed`、`BlockEntities.TryGet`、完整 `Game.IInventory`、`Pickables.Add`。BetterDispenser 在 `Mod\DispenserPistonCarry.cs` 中自行实现“仅 contents 216 可推拉并携带库存”的业务规则，csproj 使用 `ProjectileHit;MovingBlocks;GameEffects;GameControl` + `SuAPIHooks`，不再引用 `PistonBlocks`。新 RVA/字段/前导字节见 `docs\android-nativeaot-notes.md` §8；验收记录见 `tests\pr15-rework-verification.md`。本文件下文涉及 `PistonBlocks` 的内容均为历史方案记录，已废弃。
+
 > 版本：v6（2026-12-23，Phase 5 GameEffects + Mod FX 已实现并通过双端单机运行验证；联机广播与完整矩阵待执行）
 > 适用对象：接手本迁移开发的开发者 / 智能体
 > 配套文档：
@@ -16,10 +20,10 @@
 | 项 | 内容 |
 |---|---|
 | 项目 | 把原 `D:\workspace\sc2mod\mods\betterdispenser`（Windows 商店版 2.5.45.0，C++ Hook 插件）迁移为 SuAPI 2.5 双端 Mod（Windows x64 2.5.45.0 + Android ARM64 2.5.10.3 的 `.scmod`） |
-| 路线 | **路线 C**：在 `repos/SurvivalcraftSuAPI`（自有 fork）新增 3 个通用 `SuAPIFeature`（`ProjectileHit` bit 14、`PistonBlocks` bit 15、`GameEffects` bit 16），游戏规则全部写在 Mod 侧（`suapi-mod-develop/BetterDispenser/Mod/`） |
+| 路线 | **路线 C（0.3.16 整改后）**：通用 `SuAPIFeature` 为 `ProjectileHit`（bit 14）、`GameEffects`（bit 16）、`MovingBlocks`（bit 20，替代已废弃的 `PistonBlocks` bit 15）；游戏规则全部写在 Mod 侧（`suapi-mod-develop/BetterDispenser/Mod/`） |
 | 已确认决策 | 首版包含 FX（音效/碎屑/联机特效广播）；Windows 与 Android 同时发布（双端完整实现，禁止空桩）；自用 fork 自建宿主与 SDK 发布，不依赖上游合并 |
-| 当前进度 | Phase 0 ✅；Phase 1（`ProjectileHit` bit 14）+ SDK 0.3.9 + 探针 ✅；Phase 2 F1 规则 + Mod 打包 ✅；Phase 3（`PistonBlocks` bit 15）✅；Phase 4 Mod 接入与打包 ✅；**Android 真机与 Windows 2.5.45.0 核心运行验证 ✅**（`tests/android-runtime-verification.md`、`tests/windows-runtime-verification.md`）；**Phase 5 `GameEffects` bit 16 + 探针 + Mod FX ✅（双端单机运行验证；联机广播待实测）**（`tests/phase5-gameeffects-verification.md`）；完整矩阵与 Phase 6 待执行。 |
-| 剩余工作 | 联机广播实测与双端剩余矩阵（Pickable/非权威/多 Mod/卸载、活塞完整用例、8 种子全矩阵、联机/压测）、Android `no_fx.flag` 文件测试、Phase 6（发布） |
+| 当前进度 | Phase 0 ✅；Phase 1/2/5 ✅；**2026-12-24 PR #15 评审整改完成**：删除 `PistonBlocks`，新增宿主 `MovingBlocks`（SDK/宿主 0.3.16）、BetterDispenser 迁移到事件驱动携物（`DispenserPistonCarry.cs`）、探针迁移 `MovingBlocksProbe`、双端构建完成；Windows 真机 C2 推动携物复验通过（`tests\pr15-rework-verification.md`）；Android 构建完成并执行真机冒烟/验收（见新验收记录）；剩余旧方案矩阵（联机/压测等）保留为后续工作。 |
+| 剩余工作 | 2026-12-25 活塞中途退出/重进修复待双端人工复验；联机广播实测与双端剩余矩阵（Pickable/非权威/多 Mod/卸载、活塞完整用例、8 种子全矩阵、联机/压测）、Android `no_fx.flag` 文件测试、Phase 6（发布） |
 | 最大不确定项 | 联机广播与剩余活塞矩阵（粘性/推链/受阻/连续 20+ 次/存档/多 Mod）/压测尚未执行；Phase 6 发布流程未开始 |
 | 专属目录 | 本 Mod 全部专属内容在 `suapi-mod-develop\BetterDispenser\`；SuAPI 仓库改动只在 `repos\SurvivalcraftSuAPI` |
 
@@ -142,8 +146,8 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File "$repo\source\BuildAndroid.ps1"   
 
 | 归属 | 内容 |
 |---|---|
-| **SuAPI（`repos\SurvivalcraftSuAPI`）** | 3 个共享 `SuAPIFeature`：`ProjectileHit`（bit 14，投射物命中方块事件 + 回调内地形读写 + `Consume`）、`PistonBlocks`（bit 15，`RegisterContainer(int contents)`：活塞可推拉该方块并保留标准容器组件库存）、`GameEffects`（bit 16，本地 + 联机广播的位置音效/碎屑粒子）；另含 SDK 0.3.9 版本号、目录、README。**不改 `native_game_adapter.h` 核心 ABI**（复用 `start_module`/`stop_module`/`tick_module`/`feature_state`/`find_export`） |
-| **Mod（`BetterDispenser\Mod`）** | 全部 betterdispenser 规则：contents 168/173/102/216、`Face==4`、owner 过滤、8 种种子→植物值表、3×3 氮值公式、仅变化时 `ChangeCell`、`soilCells>0` 才 `Consume`、失败不消费、`PistonBlocks.RegisterContainer(216)`、`no_fx.flag`、错误输出、验收 |
+| **SuAPI（`repos\SurvivalcraftSuAPI`）** | 通用 `SuAPIFeature`：`ProjectileHit`（bit 14）、`GameEffects`（bit 16）、`MovingBlocks`（bit 20：通用活塞可移动性回调、移动组 Added/Removed、实体 Added/Removed、借用库存与 `Game.IInventory` 完整操作、`Pickables.Add`）；宿主不含任何 Mod/方块/容器业务规则。旧 `PistonBlocks`（bit 15）已删除。**不改 `native_game_adapter.h` 核心 ABI** |
+| **Mod（`BetterDispenser\Mod`）** | 全部 betterdispenser 规则：contents 168/173/102/216、`Face==4`、owner 过滤、8 种种子→植物值表、3×3 氮值公式、仅变化时 `ChangeCell`、`soilCells>0` 才 `Consume`、失败不消费、`MovingBlocks` 事件订阅 + `DispenserPistonCarry`（仅 contents 216 可移动并携带库存）、`no_fx.flag`、错误输出、验收 |
 | **不进宿主** | 种子表、方块索引、3×3 公式、发射器专属 FIFO/时序语义、`no_fx.flag` |
 | **不做** | 不改原版发射器 Shoot/Dispense 逻辑；不改其它方块活塞行为；不新增物品/配方；不提供 Android 空桩/禁用回退 |
 
@@ -187,7 +191,7 @@ public static class PistonBlocks
 |---|---|---|
 | `ProjectileHit` 触发 | `SubsystemBlockBehavior.OnHitByProjectile` 基实现 `0x2BA040` | 校验字节 `C3 90×15`；EEType `Projectile = 0x271D0E8`；字段 `Value@+0x10 / ToRemove@+0x18 / Owner@+0x38`；`SubsystemBlockBehavior.SubsystemTerrain@+0x18`（旧证据；优先复用宿主 `world_access.c` 的子系统解析） |
 | 地形读写 | `world_access.c` 已有双端常量：Win `GET_CELL 0x3ad3a0 / CHANGE_CELL 0x3ab820 / TERRAIN_SUBSYSTEM_TYPE 0x271d7d0`；Android `GET_CELL 0x3354300 / CHANGE_CELL 0x3352820 / TERRAIN_SUBSYSTEM_TYPE 0x4204a68` | 复用 `find_world/is_authority/query_terrain` 逻辑；Windows ChangeCell 与旧 Mod 一致 |
-| `PistonBlocks` | Win：`IsBlockMovable 0x2E4280`（改 `rcx`）、`MovePiston 0x2E2720`、`PlaySound 0x2B7780`（`"Audio/Piston"` 字符串 `0x2CC40D0`）、`ComponentInventoryBase.Load 0x17C980`、`DispenserElectricElement.Simulate 0x302B60`；EEType `ComponentDispenser 0x26E5180` | Android 全部待用 Ghidra 定位；字段偏移按 64 位 NativeAOT 布局预计与 Windows 相同，需实测确认 |
+| `MovingBlocks`（替代旧 PistonBlocks） | Win：`IsBlockMovable 0x2E4280`、`AddMovingBlockSet 0x320C40`、`RemoveMovingBlockSet 0x320DE0`、Project 实体加入/移除通知 `0xCF000/0xCF120`、`MovingBlockSet EEType 0x272B370`、`ComponentBlockEntity 0x26E4898`、`ComponentInventoryBase 0x26E5B60`、`Dictionary.TryGetValue 0x75D500`、`AddPickable 0x37EB20`、`NetworkRole 0x2D9690C`；Android 对应常量、新钩子前导字节与 IInventory 接口派发单元见 `docs\android-nativeaot-notes.md` §8 | 旧 `PistonBlocks` 的 `MovePiston`/`DropAllItems`/`Load` 钩子已删除；实体事件改挂 Project 通知函数（不再替换子系统虚表槽）；Mod 仅在 `args.IsAuthority` 权威端搬运/掉落 |
 | `DropAllItems` 拦截 | 入口 `0x17D2A0` **已被 SuAPI action 站点 11（DROP_ALL）占用**（`windows/patch_game.py:991` 恒应用 `link_actions`） | 不要再在入口装 hook；用宿主内部 action 监听入口（在 `sdk/actions/filters.h` 或其宿主封装中加），回调里只做无分配、无重入的槽位快照/清零 |
 | 其它 SuAPI 已改写站点 | `SubsystemProjectiles.Update` 内 `0x38EC21 / 0x38FF23 / 0x39023E`（旧 Mod 泵 hook 在入口 `0x38DF20`，未冲突） | 安装前逐条核对校验字节 |
 | FX（Win 旧 RVA） | `PlayRandomSound 0x2B7BE0`、`AddParticleSystem 0x37BE60`、`Block.vtable+0x108`、广播 `0x239960 / 0x3625A0`、字符串 `0x2CC3E88`、Blocks holder `0x2DA2298` | Android 待定位 |
@@ -248,7 +252,7 @@ public static class PistonBlocks
 - 退出：双端宿主构建通过、**双端核心活塞用例通过，其余待执行**。
 
 ### Phase 4 — Mod F2 接入与整体验收（估算 2.2–4.5 人日）
-- [x] `Mod\` OnLoad 注册 `PistonBlocks.RegisterContainer(216)`、OnUnload 释放；csproj 启用 `ProjectileHit;PistonBlocks`。
+- [x] `Mod\` OnLoad 注册 `MovingBlocks` 事件订阅 + `DispenserPistonCarry`（仅 contents 216 可移动并携带库存）、OnUnload 释放；csproj 启用 `ProjectileHit;PistonBlocks`。
 - [~] `.scmod` 已重新打包并复制到 `dist\`；**计划 §1.3 全部矩阵（双端 + 联机 + 存档 + 压测 + 回归）与使用说明/变更记录待完成/执行**。
 - 退出：整套验收通过（双端核心用例通过，其余待验证）。
 

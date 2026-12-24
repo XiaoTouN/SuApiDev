@@ -1,0 +1,29 @@
+[SuAPI] [SceneBuilder] loaded
+[SuAPI] [SceneBuilder] build retry: The requested terrain chunk is absent or has not finished generating its contents.
+[SuAPI] [SceneBuilder] build retry: The requested terrain chunk is absent or has not finished generating its contents.
+[SuAPI] [SceneBuilder] build retry: The requested terrain chunk is absent or has not finished generating its contents.
+[SuAPI] [SceneBuilder] build retry: The requested terrain chunk is absent or has not finished generating its contents.
+[SuAPI] [SceneBuilder] build retry: The requested terrain chunk is absent or has not finished generating its contents.
+[SuAPI] [SceneBuilder] build retry: The requested terrain chunk is absent or has not finished generating its contents.
+[SuAPI] [SceneBuilder] build retry: The requested terrain chunk is absent or has not finished generating its contents.
+[SuAPI] [SceneBuilder] build retry: The requested terrain chunk is absent or has not finished generating its contents.
+[SuAPI] [SceneBuilder] build retry: The requested terrain chunk is absent or has not finished generating its contents.
+[SuAPI] [SceneBuilder] build retry: The requested terrain chunk is absent or has not finished generating its contents.
+[SuAPI] [SceneBuilder] build retry: The requested terrain chunk is absent or has not finished generating its contents.
+[SuAPI] [SceneBuilder] build retry: The requested terrain chunk is absent or has not finished generating its contents.
+[SuAPI] [SceneBuilder] build retry: The requested terrain chunk is absent or has not finished generating its contents.
+[SuAPI] [SceneBuilder] build retry: The requested terrain chunk is absent or has not finished generating its contents.
+[SuAPI] [SceneBuilder] build retry: The requested terrain chunk is absent or has not finished generating its contents.
+[SuAPI] [SceneBuilder] build retry: The requested terrain chunk is absent or has not finished generating its contents.
+[SuAPI] [SceneBuilder] build retry: The requested terrain chunk is absent or has not finished generating its contents.
+[SuAPI] [SceneBuilder] build retry: The requested terrain chunk is absent or has not finished generating its contents.
+[SuAPI] [SceneBuilder] build retry: The requested terrain chunk is absent or has not finished generating its contents.
+[SuAPI] [SceneBuilder] build retry: The requested terrain chunk is absent or has not finished generating its contents.
+[SuAPI] [SceneBuilder] build retry: The requested terrain chunk is absent or has not finished generating its contents.
+[SuAPI] [SceneBuilder] scene already present
+[SuAPI] [SceneBuilder] C2 already present
+[SuAPI] [SceneBuilder] C2 switch activated from 0x2348D
+[SuAPI] [SceneBuilder] REPORT A farmland=0x30A8 above=0x3000 dispenser=0x340D8
+[SuAPI] [SceneBuilder] REPORT B [ -1,-1]=0x34A8 [ 0,-1]=0x34A8 [ 1,-1]=0x34A8 [ -1,0]=0x34A8 [ 0,0]=0x30A8 [ 1,0]=0x34A8 [ -1,1]=0x34A8 [ 0,1]=0x34A8 [ 1,1]=0x34A8
+[SuAPI] [SceneBuilder] REPORT C x-146=0x3400 x-145=0x3400 x-144=0x3400 x-143=0x234ED x-142=0x3400 x-141=0x2C0D8 x-140=0x1A80C x-139=0x1680C pistonAbove=0x3400
+[SuAPI] [SceneBuilder] REPORT C2 x-146=0x3400 x-145=0x274ED x-144=0x3400 x-143=0x2C0D8 x-142=0x3400 x-141=0x3400 switch=0x3400

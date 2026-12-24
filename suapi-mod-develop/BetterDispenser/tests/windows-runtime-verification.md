@@ -1,4 +1,6 @@
 # Windows 运行验证记录（2026-12-23）
+> **历史记录（已废弃方案）**：文中 `PistonBlocks` 特性已按 PR #15 评审删除；当前实现与验收见 `tests/pr15-rework-verification.md`。
+
 
 > 环境：Windows 11，已安装 Microsoft Store 版 Survivalcraft 2 2.5.45.0；宿主为 `build/release/Windows/SuAPI.exe` + `SuAPI.GameBridge.dll`（SHA256 `ab3a17182400b6971ac52b9e451764711c984fda52dcb86f34ae92e0b7410479`）。测试前备份 `%LOCALAPPDATA%\Survivalcraft\Worlds` 与 `Settings.xml`，测试结束后已恢复；测试 Mod（`BetterDispenser.scmod`、`SceneBuilder.scmod`）仅临时复制到 `build/release/Windows/Mods`，结束后移除。
 

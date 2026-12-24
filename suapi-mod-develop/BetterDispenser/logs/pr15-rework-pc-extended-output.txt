@@ -1,0 +1,87 @@
+[SuAPI] [MovingBlocksProbe] loaded: subscribed MovingBlocks events.
+[SuAPI] [PcReworkTest] loaded
+[SuAPI] [MovingBlocksProbe] entity added block=(-6,68,610) type=0x26E5180 inventory=True
+[SuAPI] [MovingBlocksProbe] entity added block=(132,68,847) type=0x26E4A78 inventory=True
+[SuAPI] [MovingBlocksProbe] entity added block=(-80,69,636) type=0x26E5180 inventory=True
+[SuAPI] [MovingBlocksProbe] entity added block=(-83,69,636) type=0x26E5180 inventory=True
+[SuAPI] [MovingBlocksProbe] entity added block=(-155,82,450) type=0x26E5180 inventory=True
+[SuAPI] [PcReworkTest] EVT entity-added (-155,82,450) type=0x26E5180 slots=8
+[SuAPI] [MovingBlocksProbe] entity added block=(-148,82,450) type=0x26E5180 inventory=True
+[SuAPI] [MovingBlocksProbe] entity added block=(-141,80,450) type=0x26E5180 inventory=True
+[SuAPI] [MovingBlocksProbe] entity added block=(-144,80,452) type=0x26E5180 inventory=True
+[SuAPI] [MovingBlocksProbe] entity added block=(-156,80,447) type=0x26E5180 inventory=True
+[SuAPI] [PcReworkTest] EVT entity-added (-156,80,447) type=0x26E5180 slots=8 s0=0xADx2 s1=0x66x1
+[SuAPI] [MovingBlocksProbe] entity added block=(-155,80,447) type=0x26E5180 inventory=True
+[SuAPI] [PcReworkTest] EVT entity-added (-155,80,447) type=0x26E5180 slots=8 s0=0xADx1 s1=0x66x2
+[SuAPI] [MovingBlocksProbe] entity added block=(-156,80,448) type=0x26E5180 inventory=True
+[SuAPI] [PcReworkTest] EVT entity-added (-156,80,448) type=0x26E5180 slots=8
+[SuAPI] [MovingBlocksProbe] entity added block=(-156,80,449) type=0x26E5180 inventory=True
+[SuAPI] [PcReworkTest] EVT entity-added (-156,80,449) type=0x26E5180 slots=8 s0=0xADx4
+[SuAPI] [MovingBlocksProbe] entity added block=(-156,80,451) type=0x26E4A78 inventory=True
+[SuAPI] [PcReworkTest] EVT entity-added (-156,80,451) type=0x26E4A78 slots=16 s0=0xADx3
+[SuAPI] [PcReworkTest] scenes already present; starting activation run
+[SuAPI] [PcReworkTest] switches activated chain/empty/sticky/chest
+[SuAPI] [MovingBlocksProbe] set added token=1 pos=(-156.99,80,449) blocks=2
+[SuAPI] [PcReworkTest] EVT set-added token=1 pos=(-156.99,80,449) [0,0,0]=0x240EE [1,0,0]=0xD8
+[SuAPI] [MovingBlocksProbe] entity removed block=(-156,80,449) type=0x26E5180 inventory=True
+[SuAPI] [MovingBlocksProbe] set added token=2 pos=(-156.99,80,447) blocks=3
+[SuAPI] [PcReworkTest] EVT set-added token=2 pos=(-156.99,80,447) [0,0,0]=0x200EE [1,0,0]=0xD8 [2,0,0]=0xD8
+[SuAPI] [MovingBlocksProbe] entity removed block=(-156,80,447) type=0x26E5180 inventory=True
+[SuAPI] [MovingBlocksProbe] entity removed block=(-155,80,447) type=0x26E5180 inventory=True
+[SuAPI] [MovingBlocksProbe] set added token=3 pos=(-156.99,80,448) blocks=2
+[SuAPI] [PcReworkTest] EVT set-added token=3 pos=(-156.99,80,448) [0,0,0]=0x200EE [1,0,0]=0xD8
+[SuAPI] [MovingBlocksProbe] entity removed block=(-156,80,448) type=0x26E5180 inventory=True
+[SuAPI] [PcReworkTest] sticky switch OFF requested
+[SuAPI] [PcReworkTest] PICKABLE add ok
+[SuAPI] [PcReworkTest] PICKABLE invalid rejected: ArgumentOutOfRangeException
+[SuAPI] [MovingBlocksProbe] set removed token=1 pos=(-156,80,449) blocks=2
+[SuAPI] [PcReworkTest] EVT set-removed token=1 pos=(-156,80,449) blocks=2
+[SuAPI] [MovingBlocksProbe] entity added block=(-155,80,449) type=0x26E5180 inventory=True
+[SuAPI] [PcReworkTest] EVT entity-added (-155,80,449) type=0x26E5180 slots=8 s0=0xADx4
+[SuAPI] [MovingBlocksProbe] set removed token=2 pos=(-156,80,447) blocks=3
+[SuAPI] [PcReworkTest] EVT set-removed token=2 pos=(-156,80,447) blocks=3
+[SuAPI] [MovingBlocksProbe] entity added block=(-155,80,447) type=0x26E5180 inventory=True
+[SuAPI] [PcReworkTest] EVT entity-added (-155,80,447) type=0x26E5180 slots=8 s0=0xADx2 s1=0x66x1
+[SuAPI] [MovingBlocksProbe] entity added block=(-154,80,447) type=0x26E5180 inventory=True
+[SuAPI] [PcReworkTest] EVT entity-added (-154,80,447) type=0x26E5180 slots=8 s0=0xADx1 s1=0x66x2
+[SuAPI] [MovingBlocksProbe] set removed token=3 pos=(-156,80,448) blocks=2
+[SuAPI] [PcReworkTest] EVT set-removed token=3 pos=(-156,80,448) blocks=2
+[SuAPI] [MovingBlocksProbe] entity added block=(-155,80,448) type=0x26E5180 inventory=True
+[SuAPI] [PcReworkTest] EVT entity-added (-155,80,448) type=0x26E5180 slots=8
+[SuAPI] [PcReworkTest] REPORT run chain: -157=0x274ED -156=0x234EE -155=0xD8 -154=0xD8 -153=0x3400 empty: -157=0x274ED -156=0x234EE -155=0xD8 -154=0x3400 sticky: -157=0x2F4ED -156=0x274EE -155=0xD8 -154=0x3400 chest: -157=0x234ED -156=0x2D -155=0x3400 -154=0x3400 pickCell=0x3400 sw: c=0x1F48D e=0x1F48D s=0x2348D h=0x1F48D
+[SuAPI] [MovingBlocksProbe] set added token=4 pos=(-51,94,-88) blocks=1
+[SuAPI] [PcReworkTest] EVT set-added token=4 pos=(-51,94,-88) [0,0,0]=0x6
+[SuAPI] [MovingBlocksProbe] set removed token=5 pos=(-51,80,-88) blocks=1
+[SuAPI] [PcReworkTest] EVT set-removed token=5 pos=(-51,80,-88) blocks=1
+[SuAPI] [MovingBlocksProbe] set added token=6 pos=(18,76,-140) blocks=2
+[SuAPI] [PcReworkTest] EVT set-added token=6 pos=(18,76,-140) [0,0,0]=0x7 [0,1,0]=0x7
+[SuAPI] [MovingBlocksProbe] set added token=7 pos=(19,76,-139) blocks=4
+[SuAPI] [PcReworkTest] EVT set-added token=7 pos=(19,76,-139) [0,0,0]=0x7 [0,1,0]=0x7 [0,2,0]=0x7 [0,3,0]=0x7
+[SuAPI] [MovingBlocksProbe] set added token=8 pos=(20,76,-139) blocks=2
+[SuAPI] [PcReworkTest] EVT set-added token=8 pos=(20,76,-139) [0,0,0]=0x7 [0,1,0]=0x7
+[SuAPI] [MovingBlocksProbe] set added token=9 pos=(18,76,-139) blocks=5
+[SuAPI] [PcReworkTest] EVT set-added token=9 pos=(18,76,-139) [0,0,0]=0x7 [0,1,0]=0x7 [0,2,0]=0x7 [0,3,0]=0x7 [0,4,0]=0x7
+[SuAPI] [MovingBlocksProbe] set removed token=6 pos=(18,72,-140) blocks=2
+[SuAPI] [PcReworkTest] EVT set-removed token=6 pos=(18,72,-140) blocks=2
+[SuAPI] [MovingBlocksProbe] set removed token=8 pos=(20,72,-139) blocks=2
+[SuAPI] [PcReworkTest] EVT set-removed token=8 pos=(20,72,-139) blocks=2
+[SuAPI] [MovingBlocksProbe] set removed token=7 pos=(19,71,-139) blocks=4
+[SuAPI] [PcReworkTest] EVT set-removed token=7 pos=(19,71,-139) blocks=4
+[SuAPI] [MovingBlocksProbe] set removed token=9 pos=(18,71,-139) blocks=5
+[SuAPI] [PcReworkTest] EVT set-removed token=9 pos=(18,71,-139) blocks=5
+[SuAPI] [MovingBlocksProbe] set added token=10 pos=(17,75,-139) blocks=1
+[SuAPI] [PcReworkTest] EVT set-added token=10 pos=(17,75,-139) [0,0,0]=0x7
+[SuAPI] [MovingBlocksProbe] set added token=11 pos=(17,75,-140) blocks=4
+[SuAPI] [PcReworkTest] EVT set-added token=11 pos=(17,75,-140) [0,0,0]=0x7 [0,1,0]=0x7 [0,2,0]=0x7 [0,3,0]=0x7
+[SuAPI] [MovingBlocksProbe] set removed token=10 pos=(17,71,-139) blocks=1
+[SuAPI] [PcReworkTest] EVT set-removed token=10 pos=(17,71,-139) blocks=1
+[SuAPI] [MovingBlocksProbe] set removed token=11 pos=(17,71,-140) blocks=4
+[SuAPI] [PcReworkTest] EVT set-removed token=11 pos=(17,71,-140) blocks=4
+[SuAPI] [MovingBlocksProbe] set added token=12 pos=(16,74,-140) blocks=5
+[SuAPI] [PcReworkTest] EVT set-added token=12 pos=(16,74,-140) [0,0,0]=0x7 [0,1,0]=0x7 [0,2,0]=0x7 [0,3,0]=0x7 [0,4,0]=0x7
+[SuAPI] [MovingBlocksProbe] set added token=13 pos=(16,74,-139) blocks=3
+[SuAPI] [PcReworkTest] EVT set-added token=13 pos=(16,74,-139) [0,0,0]=0x7 [0,1,0]=0x7 [0,2,0]=0x7
+[SuAPI] [MovingBlocksProbe] set removed token=12 pos=(16,71,-140) blocks=5
+[SuAPI] [PcReworkTest] EVT set-removed token=12 pos=(16,71,-140) blocks=5
+[SuAPI] [MovingBlocksProbe] set removed token=13 pos=(16,71,-139) blocks=3
+[SuAPI] [PcReworkTest] EVT set-removed token=13 pos=(16,71,-139) blocks=3

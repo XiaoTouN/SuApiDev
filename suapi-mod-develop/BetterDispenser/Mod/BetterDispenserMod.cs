@@ -28,19 +28,18 @@ public sealed class BetterDispenserMod : ModBase
 
     private static bool s_fxChecked;
     private static bool s_fxEnabled = true;
-    private IDisposable? _piston;
+    private readonly DispenserPistonCarry _carry = new();
 
     public override void OnLoad(IModEventBus eventBus, IModInjector modInjector)
     {
         ProjectileBehaviorHits.Hit += OnHit;
-        _piston = PistonBlocks.RegisterContainer(BlockDispenser);
+        _carry.Load();
     }
 
     public override void OnUnload()
     {
         ProjectileBehaviorHits.Hit -= OnHit;
-        _piston?.Dispose();
-        _piston = null;
+        _carry.Unload();
     }
 
     private static void OnHit(ProjectileHit hit)

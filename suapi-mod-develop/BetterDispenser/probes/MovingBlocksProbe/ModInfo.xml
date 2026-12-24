@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Mod>
     <ModInfo>
-        <Identifier>PistonBlocksProbe</Identifier>
+        <Identifier>MovingBlocksProbe</Identifier>
         <LocalizedName>
-            <Text lang="en_US">PistonBlocks Probe</Text>
-            <Text lang="zh_CN">PistonBlocks 探针</Text>
+            <Text lang="en_US">Moving Blocks Probe</Text>
+            <Text lang="zh_CN">移动方块能力探针</Text>
         </LocalizedName>
         <Version>1.0.0</Version>
         <APIVersion>0.3.0.0</APIVersion>

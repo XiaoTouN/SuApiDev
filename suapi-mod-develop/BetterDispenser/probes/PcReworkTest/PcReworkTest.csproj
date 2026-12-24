@@ -1,9 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <SuAPIFeature>PistonBlocks</SuAPIFeature>
+    <SuAPIWorld>true</SuAPIWorld>
+    <SuAPIFeature>MovingBlocks</SuAPIFeature>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="SuAPI.SDK" Version="0.3.12" />
+    <PackageReference Include="SuAPI.SDK" Version="0.3.16" />
   </ItemGroup>
 </Project>

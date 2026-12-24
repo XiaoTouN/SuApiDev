@@ -1,4 +1,6 @@
 # BetterDispenser PR 修复验证记录（0.3.9 复审清单，2026-12-23）
+> **历史记录（已废弃方案）**：文中 `PistonBlocks` 特性已按 PR #15 评审删除；当前实现与验收见 `tests/pr15-rework-verification.md`。
+
 
 > 本记录只包含已实际执行的构建/静态验证；**Windows 游戏内、联机与 Android 真机运行验收尚未执行，均未标为通过**。执行前请按 `AGENTS.md` E1/E2/E3 备份/恢复存档与设备 Mod。
 

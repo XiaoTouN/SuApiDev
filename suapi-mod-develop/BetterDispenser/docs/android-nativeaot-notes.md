@@ -33,7 +33,9 @@
 - `SubsystemTerrain` EEType `0x4204a68`（baseSize 0xc8/flags 0x5104），与 Windows `0x271d7d0` 各项一致。
 - `Game.SubsystemProjectiles` 尚未定位；Phase 3/5 需定位其 EEType（可按基类/字段特征与 `SubsystemProjectiles.Update` 引用反查；Android Update 区域 `0x3337000..0x333b000`，action 站点 `0x3339250`、`0x333A56C`、`0x333A4C0`、`0x333A354` 为已知锚点）。
 
-## 4. Phase 3（PistonBlocks）已定位常量
+## 4. Phase 3（PistonBlocks）已定位常量（历史方案，已按 PR #15 评审废弃）
+
+> 旧 `PistonBlocks` 宿主特性已删除；新通用 `MovingBlocks` 的常量见 §8。下述旧方案常量仅作历史参考，其中 `ComponentBlockEntity` / `ComponentInventoryBase` / `IsBlockMovable` 等仍被新方案复用。
 
 | 项 | 值 / 说明 |
 |---|---|
@@ -79,3 +81,61 @@
 - **PistonBlocks（P1-1~P1-3）**：按移动事件编号 + 组件 EEType + 源/目标方块实体坐标配对；`ComponentInventoryBase.Load` 读取 `values` 坐标；待配对组件使用 GC 句柄；超时回滚并报错；动作观察器在 Mod 过滤器全部继续后才运行；`suapi_observe_actions` 在重复注册或分配失败时回滚已安装的 dispatch 槽。
 - **Windows / Android ABI 核对**：`FireProjectile` 逻辑签名与 Windows（无浮点参数寄存器，Vector3 经隐藏引用 r8/r9/栈参数 5）及 Android（s0-s5 两个 HFA + 栈上第三 HFA + x2 owner）的完整寄存器布局见 `BetterMusket/docs/android-nativeaot-notes.md` §3。
 - **验证状态**：`BuildModSdk.ps1`、`BuildWindows.ps1`、`BuildAndroid.ps1` 及特性 C 源双端 `-Wall -Wextra -Werror` 编译已验证；双端真机/游戏内运行验收仍需按修复清单 §4 执行并补记录。
+
+
+## 8. PR #15 整改：通用 `MovingBlocks` 特性（2026-12-24，SDK/宿主 0.3.16）
+
+新特性 `MovingBlocks`（bit 20，factory `suapi_moving_blocks_adapter`）取代旧 `PistonBlocks`。宿主只负责通用事件/访问与双端平台绑定，业务规则在 Mod（BetterDispenser 的 `Mod\DispenserPistonCarry.cs`）。
+
+### 8.1 挂钩点（双端）
+
+| 用途 | Android 2.5.10.3 | Windows 2.5.45.0 |
+|---|---|---|
+| `SubsystemPistonBlockBehavior.IsBlockMovable` 入口 | `0x328EE80`，前导 16 字节 `fd7bbca9 f3d301a9 f5db02a9 f71f00f9` | `0x2E4280`（RVA），前导 12 字节 `4156575655534883ec208bd9` |
+| `SubsystemMovingBlocks.AddMovingBlockSet` 入口 | `0x32CA8E0`，前导 16 字节 `fd7bbaa9 f35303a9 f55b04a9 f76305a9`；入口参数 `x0=this, x1=blocks, x2=id, x3=tag, w4=testCollision`，浮点 HFA 在 `s0..`/栈 | `0x320C40`（RVA），前导 14 字节 `575655534883ec28f30f115c2468`；返回 `rax` 为 `MovingBlockSet*` |
+| `SubsystemMovingBlocks.RemoveMovingBlockSet` 主体 | `0x32CAAC0`（入口包装 `0x32CAAA0` 检查 `[this+0xB1]` 后跳转），前导 16 字节 `fd7bbda9 f35301a9 f55b02a9 fd030091`；参数 `x0=this, x1=set` | `0x320DE0`（RVA；入口包装 `0x320DD0`），前导 14 字节 `575655534883ec28488bd9488bf2` |
+| `Project` 实体加入通知主体（`AddEntity` `0x2C9BB10` 尾跳 / `0xCE6D0` 尾跳调用，全部组件与子系统 `OnEntityAdded` 后触发 `Project.EntityAdded`） | `0x2C9C520`，前导 16 字节 `fd7bbba9 f3d301a9 f5db02a9 f7e303a9`；参数 `x0=project, x1=entity` | `0xCF000`，前导 16 字节 `4156575655534883ec20488bf1488bda`；参数 `rcx=project, rdx=entity` |
+| `Project` 实体移除通知主体（`RemoveEntity` `0x2C9BBA0` 调用 / `0xCE750` 调用，全部组件与子系统 `OnEntityRemoved` 后触发 `Project.EntityRemoved`，早于组件释放） | `0x2C9C6C0`，前导 16 字节 `fd7bbba9 f3d301a9 f5db02a9 f7e303a9`；参数 `x0=project, x1=entity` | `0xCF120`，前导 16 字节 `4156575655534883ec20488bf1488bda`；参数 `rcx=project, rdx=entity` |
+| `MovingBlockSet` EEType / 布局 | `0x421B308`（baseSize `0xC8`）；`Id+0x08`、`Tag+0x10`、`Blocks List+0x20`、`Stop+0x50`、`Position(Vector3)+0x54`、`TargetPosition(Vector3)+0x6C`；`List<MovingBlock>` 数组 `+0x08`、长度 `+0x10`、数组长 `+0x08`、数据 `+0x10`，元素步长 **16 字节**（`OffsetX/Y/Z` +0/+4/+8、`Value` +0xC） | EEType `0x272B370`（baseSize `0xC8`），布局与 Android 相同 |
+| `SubsystemBlockEntities` / 方块实体 | EEType `0x41FC9C8`；`m_blockEntities` Dictionary `+0x18`；`Dictionary<Point3,ComponentBlockEntity>.TryGetValue` `0x390B230`（`x0=dict, x1=(x|y<<32), w2=z, x3=&out`） | EEType `0x2715740`；`m_blockEntities` `+0x18`；`TryGetValue` `0x75D500`（`rcx=dict, rdx=&Point3, r8=&out`） |
+| `ComponentBlockEntity` / 库存组件 | EEType `0x41CB6B0`；`Coordinates+0x18..0x20`；`Entity+0x08`。`ComponentInventoryBase` EEType `0x41CC978` | EEType `0x26E4898`；`ComponentInventoryBase` EEType `0x26E5B60`；布局相同 |
+| `SubsystemPickables` / `AddPickable` | EEType `0x4203E58`；`AddPickable` `0x3329F50`（`x0=pickables, w1=value, w2=count, s0-s2=position, nullable velocity 按值在整数寄存器, x?=&stuckMatrix, x?=owner`） | EEType `0x271CBC0`；`AddPickable` `0x37EB20`（`position/velocity/stuck` 指针按 Windows x64 间接传参） |
+| 项目子系统列表 | `project+0x18` → `List<Subsystem>`（`+0x08` array、`+0x10` count；array `+0x08` length、`+0x10` data）；`gs_current_project` 使用 `source/sdk/features/game_layout.h` 的共享常量 | 布局相同 |
+
+实体事件改为在 `Project` 实体加入/移除通知主体入口安装标准 `gs_hook_install` 钩子（先经 trampoline 调用原版通知，再派发 Mod 事件）；原版通知内部已遍历实体组件与项目全部子系统并触发项目事件，因此不再替换 `SubsystemBlockEntities` EEType 虚表槽。Windows 新钩子前导无 RIP 相对指令，Android 满足 16 字节整指令复制要求；`gs_hook_uninstall` 按原字节恢复。
+
+权威端判定：`GameManager` 网络角色静态槽 Windows `0x2D9690C`、Android `0x4018414`，`NetworkClient = 2`（与 `world_access.c` 及原版 `SubsystemMovingBlocks.Load` 的 `NetworkRole != Client` 标志一致）。`MovingBlockSetEventArgs.IsAuthority` / `EntityEventArgs.IsAuthority` 在事件携带的 `project` 上计算；`Pickables.Add` 发现客户端时返回 `SUAPI_MOVING_BLOCKS_READ_ONLY = -7` 并抛出异常，不生成客户端本地掉落物。客户端网络复制会经同一原版入口触发移动组与实体事件，Mod 仅应在 `IsAuthority == true` 时执行权威库存修改。
+
+### 8.2 `IInventory` 完整接口分派单元（Game.IInventory 与借用视图共用）
+
+所有单元均为原版 `RhpInterfaceDispatch` 接口分派单元；共享实现位于 `source/sdk/features/game_layout.c`（`gs_iinv_*`），通过 `gs_inventory_dispatch_cell`（Windows）或 `x11` 单元指针 + `GS_INV_INTERFACE_DISPATCH_RVA=0x2B1EC2C`（Android）转发，未改动参数寄存器。槽位越界优先返回 0 并在 C#/原生两侧拒绝。
+
+| 方法 | Windows RVA（cell） | Android RVA（cell） | 依据 |
+|---|---|---|---|
+| `SlotsCount` getter | `0x2DB6950` | `0x3D88A20` | 既有共享常量 |
+| `ActiveSlotIndex` getter | `0x2DD6A60` | `0x3D88B20` | 既有共享常量 |
+| `GetSlotValue(int)` | `0x2DD7530` | `0x3D88D10` | 既有共享常量（`ComponentMiner.ActiveBlockValue`） |
+| `GetSlotCount(int)` | `0x2DD8E70` | `0x3D89030` | 既有共享常量 |
+| `VisibleSlotsCount` getter | `0x2DD2660` | `0x3D88AB0` | `ShortInventoryWidget.MeasureOverride`（Win `0x1404239C0`，Android `0x33BE160` 虚表槽 1） |
+| `VisibleSlotsCount` setter | `0x2DD5940` | `0x3D88AF0` | 同上 |
+| `GetSlotCapacity(int,int)` | `0x2DD9300` | `0x3D89260` | `InventorySlotWidget.HandleDragDrop`（Android `0x31D08D0`） |
+| `GetSlotProcessCapacity(int,int)` | `0x2DD9460` | `0x3D892A0` | 同上 |
+| `AddSlotItems(int,int,int)` | `0x2DD9640` | `0x3D89330` | 同上交换分支 |
+| `RemoveSlotItems(int,int)` | `0x2DD9950` | `0x3D894C0` | 同上 |
+| `ProcessSlotItems(...)` | `0x2DD9860` | `0x3D89440` | 同上处理分支（Android `x0=inv,w1=slot,w2=value,w3=count,w4=processCount,x5=&outValue,x6=&outCount`） |
+
+`GameplayOp.InventoryOperation`（native `gameplay.c:apply_inventory`）复用同一组分派单元，让 `Game.ComponentInventory` / `Game.ComponentCreativeInventory` 包装器完整实现 `Game.IInventory`。借用库存句柄由 `MovingBlocks` 特性在事件派发期间以游戏强 GC 句柄持有（`game->hold`/`get`/`drop`），派发结束即释放并使令牌失效。
+
+### 8.3 事件与时序
+
+- `MovingBlockSetAdded`：在 `AddMovingBlockSet` 原版返回后、`MovePiston` 清除源格前派发；宿主复制位置与方块列表（`List<MovingBlock>` 16 字节步长）避免 Mod 持有游戏裸对象。
+- `MovingBlockSetRemoved`：在 `RemoveMovingBlockSet` 主体返回后、`StopPiston` 写目标格前派发；`Position` 为最终位置，目标格由 Mod/调用方按 `Terrain.ToCell(MathF.Round(Position)) + Offset` 计算（`Terrain.ToCell = MathF.Floor`）。
+- `EntityAdded/Removed`：在 `Project` 实体加入/移除通知主体完成全部组件与子系统通知及原版项目事件后派发（移除早于组件释放）；事件载荷包含 `ComponentBlockEntity` 坐标、库存组件 EEType 相对 RVA 令牌、借用库存句柄和权威端/客户端标识 `IsAuthority`。`BlockEntities.TryGet` 按事件所属 `project` 查找，读档项目构造期间（`GameManager.Project` 尚未赋值）也有效。
+- 项目 `BEFORE_DISPOSE` 清理跟踪表、借用句柄与派发项目上下文；`stop_module` 在最后模块卸载时恢复全部 5 个入口钩子（IsBlockMovable、移动组 Added/Removed、项目实体 Added/Removed），失败保留记录等待重试。
+
+### 8.4 存档重进修复新增通用 API（2026-12-25）
+
+- `MovingBlockSetEventArgs.TargetX/Y/Z`：读取 `MovingBlockSet.TargetPosition`（`+0x6C/+0x70/+0x74`，双端相同；Android 在 `AddMovingBlockSet` 中 `s3/s4/s5` 写入 `+0x6C..+0x74`，Windows 同一布局）。
+- `MovingBlocks.GetActiveSets()`：宿主遍历 `tracked_sets` 强 GC 句柄，返回活动移动组的 `Token/Position/TargetPosition/Blocks/IsAuthority` 值快照；不暴露游戏对象，Token 与当前宿主会话事件一致。`SubsystemMovingBlocks.Load` 会经 `AddMovingBlockSet` 注册读档重建的活动组，故首次 `BeforeSimulation` 可立即取得该快照。
+- `GameControls.WorldDirectory()`：新增 `BRIDGE_WORLD_DIRECTORY`（枚举末尾追加，不改旧编号）；宿主 `bridge_adapter.c` 从当前项目 `Subsystems(+0x18)` 按 `SubsystemGameInfo` EEType（Windows `0x2717E30`、Android `0x41FF0B8`，owner `+0x08`）找到子系统，读取 `DirectoryName` 字符串（`+0x28`），再调用原版 `Storage.GetSystemPath`（Windows `0x78890`，Android `0x2C3BA10` 包装 `0x2C3BA40`，参数 `(string, 0, 0)`（`failIfApp=false`，不拒绝 `app:` 根））复制绝对路径到返回缓冲。读档/保存期间当前项目已由 `GameManager` 静态槽赋值；仅在游戏线程调用。
+- BetterDispenser 附属文件：`<world>/BetterDispenser.carry.xml`（已提交，含 `projectSha256`）与 `<world>/BetterDispenser.carry.pending.xml`（StageSave 暂存）；读档校验 `Project.xml` SHA-256，失败时明确报错并忽略不匹配的附属文件，避免把旧状态应用到新存档。

@@ -1,4 +1,6 @@
 # Android 真机运行验证记录（2026-12-23）
+> **历史记录（已废弃方案）**：文中 `PistonBlocks` 特性已按 PR #15 评审删除；当前实现与验收见 `tests/pr15-rework-verification.md`。
+
 
 > 设备：HONOR PCT-AL10（Android 10 / SDK 29 / arm64-v8a）。宿主：SuAPI Android 2.5.10.3 适配 APK。测试世界由开发辅助 Mod `probes/SceneBuilder` 搭建；Mod 通过外部 `files/Mods` 加载。测试期间为绕过华为安装器账号验证，临时停用 `com.huawei.appmarket`（验证结束后恢复）；该临时措施不属于交付内容。
 

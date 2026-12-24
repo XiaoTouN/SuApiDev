@@ -1,4 +1,6 @@
 # Phase 5 GameEffects + Mod FX 验证记录（2026-12-23）
+> **历史记录（已废弃方案）**：文中 `PistonBlocks` 特性已按 PR #15 评审删除；当前实现与验收见 `tests/pr15-rework-verification.md`。
+
 
 ## 1. 实现内容
 
@@ -9,7 +11,7 @@
   - `native/game_effects_android.c`：入口钩 `SubsystemProjectiles.Update 0x3338c40`（mmap stub 捕获 `x0` 后执行前导 4 条指令跳回 +16）；`PlaySound` 调 `0x3264730`；`SpawnDebris` 经 Blocks holder `0x3d18c48`、虚表 `+0x108`、`0x3327680`，并在主机有远程客户端时经 `0x330e730/0x31d36d0/0x330efe0` 广播碎屑 descriptor。
   - `catalog/features.tsv` bit16、`contracts.tsv`、`members.tsv`、`README.md`。
 - Mod 侧：
-  - `BetterDispenser.csproj` 启用 `ProjectileHit;PistonBlocks;GameEffects;GameControl`。
+  - `BetterDispenser.csproj` 当时启用 `ProjectileHit;PistonBlocks;GameEffects;GameControl`（整改后为 `ProjectileHit;MovingBlocks;GameEffects;GameControl` + `SuAPIHooks`）。
   - `BetterDispenserMod.cs` 硝石成功分支调用 `GameEffects.PlaySound("Audio/Impacts/Dirt", X, Y, Z, 0.5f, 3.0f, 0.0f)` 与 `GameEffects.SpawnDebris(hit.Value, X+0.5f, Y+1.5f, Z+0.5f, 1.25f)`；每次 FX 失败写入 `Console.Error` 且不破坏施肥/Consume。
   - `no_fx.flag` 路径：`<GameControls.StorageRoot()>/data/BetterDispenser/no_fx.flag`（Windows 为 `SuAPI 启动根目录\data\BetterDispenser\no_fx.flag`，与旧 Mod `runtimeRoot\data\<mod>\no_fx.flag` 等价；仅关闭 FX，首次施肥时惰性检查）。
 - 探针：`probes/GameEffectsProbe/`（`ProjectileHit;GameEffects`），OnLoad 验证非法参数被拒绝，命中时执行两项特效并记录结果。

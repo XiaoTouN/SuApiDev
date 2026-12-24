@@ -1,5 +1,7 @@
 # BetterDispenser 移植至 SuAPI：分析、职责划分与开发计划
 
+> **2026-12-24 说明（历史方案）**：本文档记录的 `PistonBlocks` 宿主特性方案已按 PR #15 评审意见废弃，不再是最新架构。当前最终架构为宿主通用特性 **`MovingBlocks`（bit 20，SDK/宿主 0.3.13）** + BetterDispenser 侧 `DispenserPistonCarry` 业务规则；通用能力、事件时序、RVA/字段记录与验收见 `docs\handover.md`、`docs\android-nativeaot-notes.md` §8 与 `tests\pr15-rework-verification.md`。下文保留为历史分析与实现记录。
+
 > 文档版本：修订 4（2026-12-22）
 > 交接文档：`docs\handover.md`（环境、现状、剩余任务清单与接手第一步）
 > 开发目录约定：本 Mod 专属内容统一放在 `suapi-mod-develop/BetterDispenser/`（工程在 `Mod/`，探针在 `probes/`，文档在 `docs/`，详见 §4.2）；SuAPI 仓库改动只在 `repos/SurvivalcraftSuAPI`
@@ -16,7 +18,7 @@
 
 | 项 | 结论 |
 |---|---|
-| SuAPI 内新增内容 | 3 个通用 `SuAPIFeature`：**`ProjectileHit`**（bit 14，投射物命中方块事件）、**`PistonBlocks`**（bit 15，活塞可推拉指定容器方块并保留其库存）、**`GameEffects`**（bit 16，通用音效/碎屑/联机特效广播）；均为独立特性目录，不改 `native_game_adapter.h` 核心 ABI |
+| SuAPI 内新增内容 | 当前：**`ProjectileHit`**（bit 14）、**`GameEffects`**（bit 16）、**`MovingBlocks`**（bit 20，通用活塞可移动性/移动组/实体/库存借用/AddPickable）；旧 `PistonBlocks`（bit 15）已废弃删除。均为独立特性目录，不改 `native_game_adapter.h` 核心 ABI |
 | Mod 内实现内容 | betterdispenser 的全部规则：方块内容索引、种子→植物表、3×3 氮值公式、命中面/owner 过滤、消费投射物策略、注册发射器内容 216、日志/配置、验收 |
 | 首版范围 | 三特性全部纳入首版：F1 播种/施肥（含 FX 音效、碎屑与联机特效广播）、F2 活塞推拉发射器并保留物品；Android 与 Windows 同版发布，双向完整实现（禁止空桩） |
 | 发布形态 | 自有 fork 发布：SDK 0.3.9 nupkg + 自建 Windows/Android 宿主 + `[SuAPI]BetterDispenser.scmod`，宿主与 Mod 成对分发；不依赖上游合并 |
