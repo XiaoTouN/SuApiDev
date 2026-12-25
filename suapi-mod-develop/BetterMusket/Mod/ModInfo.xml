@@ -8,7 +8,7 @@
         </LocalizedName>
         <Version>1.0.0</Version>
         <APIVersion>0.3.0.0</APIVersion>
-        <ShortCode>su-bm</ShortCode>
+        <ShortCode>xt-bm</ShortCode>
         <IsMergeLib>false</IsMergeLib>
         <Asset><ContentRoot>Content</ContentRoot></Asset>
     </ModInfo>
